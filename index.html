@@ -223,12 +223,25 @@ a.screener-name:hover{color:var(--accent)}
   </div>
 </div>
 
+<div class="main" style="padding-bottom:0">
+  <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:0">
+    데일리 깡다고(kkangdago.com)는 매일 한국 증시 개장 전·장중·마감 후 시황과 미국 증시 마감 동향을 정리해 보여주는 AI 자동 브리핑 서비스입니다.
+    코스피·코스닥 지수, 원/달러 등 주요 환율, 외국인·기관 매매 동향과 그날의 주요 뉴스를 정리해 매 시간대별로 갱신합니다.
+    콘텐츠 제작 방식과 운영 정보는 <a href="/about.html" style="color:var(--accent)">소개 페이지</a>에서, 수집하는 정보의 범위는 <a href="/privacy.html" style="color:var(--accent)">개인정보처리방침</a>에서 확인할 수 있습니다.
+  </p>
+</div>
+
 <div class="main" id="mainContent">
   <div class="loading"><div class="spinner"></div>브리핑 불러오는 중…</div>
 </div>
 
 <div class="main" id="screenerMain" style="display:none">
   <div class="loading"><div class="spinner"></div>스크리닝 데이터 불러오는 중…</div>
+</div>
+
+<div class="footer">
+  <a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a><br><br>
+  kkangdago.com · AI 자동 생성 · 투자는 본인 책임
 </div>
 
 <script>
@@ -500,7 +513,6 @@ a.screener-name:hover{color:var(--accent)}
     }
 
     html += `<div class="disclaimer">⚠️ 이 브리핑은 Naver 뉴스를 기반으로 AI가 자동 생성한 참고 자료입니다. 투자 권유가 아니며, 최종 투자 판단은 본인에게 있습니다. 주식 투자에는 원금 손실 위험이 있습니다.</div>`;
-    html += `<div class="footer">kkangdago.com · AI 자동 생성 · 투자는 본인 책임</div>`;
     _cSel = d.brief_date;
     main.innerHTML = html;
   }
