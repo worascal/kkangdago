@@ -12,118 +12,131 @@
 <meta property="og:url" content="https://www.kkangdago.com/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d3a6e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffc93c' font-family='sans-serif' font-weight='bold'%3E깡%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
-  :root{--bg:#fdf6e9;--paper:#fffdf7;--ink:#22304a;--sub:#5b6a84;--line:#e8dcc4;--navy:#1d3a6e;--coral:#ff6b5e;--yellow:#ffc93c;--mint:#2ec4a6;--shadow:0 6px 0 rgba(34,48,74,.12)}
-  @media (prefers-color-scheme:dark){:root{--bg:#141b2c;--paper:#1d2740;--ink:#eef2fb;--sub:#a9b6cf;--line:#31405f;--navy:#9db9ea;--shadow:0 6px 0 rgba(0,0,0,.35)}}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-  .wrap{max-width:860px;margin:0 auto;padding:56px 20px 72px}
-  .logo{display:flex;align-items:center;gap:14px}
-  .mark{width:56px;height:56px;border-radius:16px;background:var(--navy);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
-  h1{font-size:34px;margin:0;letter-spacing:-.02em}
-  .tag{color:var(--sub);margin:14px 0 36px;font-size:17px;line-height:1.6}
-  .brandline{margin:18px 0 0;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);font-size:17px;line-height:1.65}
-  .brandline b{color:var(--coral)}
-  .brandline .sub{display:block;color:var(--sub);font-size:14.5px;margin-top:4px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-  .card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .12s}
-  a.card:hover{transform:translateY(-3px)}
-  .badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--yellow);color:#22304a;margin-bottom:12px}
-  .badge.soon{background:var(--line);color:var(--sub)}
-  .card h2{margin:0 0 8px;font-size:22px}
-  .card p{margin:0;color:var(--sub);line-height:1.6;font-size:15px}
-  .go{margin-top:16px;font-weight:700;color:var(--coral)}
-  .soon-card{opacity:.65}
-  .about{margin-top:44px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
-  .about h2{margin:0 0 12px;font-size:21px}
-  .about p{margin:0 0 12px;color:var(--sub);line-height:1.75;font-size:15.5px}
-  .about p:last-child{margin-bottom:0}
-  .accounts{margin-top:36px;font-size:13.5px;color:var(--sub);line-height:2}
-  .accounts b{color:var(--ink);font-weight:700;margin-right:6px}
-  .accounts a{color:var(--sub);text-decoration:none;border-bottom:1px dotted var(--line);margin-right:12px;white-space:nowrap}
-  .accounts a:hover{color:var(--coral)}
-  footer{margin-top:36px;color:var(--sub);font-size:14px;line-height:1.7}
-  footer a{color:var(--sub)}
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf1;color:#071641;font:700 17px/1.5 'Pretendard Variable','Malgun Gothic',sans-serif;word-break:keep-all}
+.wrap{width:min(94%,1160px);margin:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2,nav,header{font-family:Jua,'Pretendard Variable',sans-serif;font-weight:900;line-height:1.15}
+header{border-bottom:1px solid #eae4d9;font-size:21px}
+header .wrap,h1{display:flex;align-items:center;gap:12px}
+header .wrap{padding:13px 0}
+header a{margin-left:auto}
+h1{font-size:38px}
+h1 span,.badge,.go{display:inline-block;border-radius:14px;background:#091d51;color:#ffd244;padding:8px 10px}
+.badge{background:#ffda4b;color:#091d51;border-radius:40px;padding:6px 14px;font-size:18px}
+.intro{padding:26px 1%}
+.intro h2{font-size:clamp(32px,5vw,60px)}
+em,strong{color:#1249dc;font-style:normal;display:inline-block}
+em{position:relative;font-family:Arial,sans-serif;font-weight:1000;font-style:italic}
+em:after{content:'';position:absolute;left:-4%;bottom:1%;height:7%;width:110%;background:#ffcb21;border-radius:80%;transform:rotate(-3deg)}
+.intro p{margin-top:10px;color:#49586a;font-size:clamp(16px,1.75vw,21px)}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:white;border-radius:22px;box-shadow:0 4px 9px #37220312;padding:9px 0 16px;font-size:clamp(20px,2.4vw,30px)}
+nav img{width:77%;display:block}
+.hero{align-items:flex-start;padding:6% 4.5%;background:linear-gradient(140deg,#bef2ff,#91dcff);border-radius:32px;box-shadow:none;font-size:clamp(12px,1.47vw,19px);gap:10px;min-height:clamp(222px,26vw,325px)}
+.hero:last-child{background:linear-gradient(140deg,#fff1a8,#ffdb58)}
+.hero img{position:absolute;right:1%;width:47%;height:96%;object-fit:contain;top:2%}
+.hero b{font-size:clamp(60px,8vw,105px);font-weight:900;line-height:1}
+.hero span{position:relative}
+.go{margin-top:4%;font-size:1.4em;color:white;background:#1045da;padding:.45em 1.1em;border-radius:50px}
+.hero:last-child .go{background:#091d51}
+.more{font-size:clamp(26px,3vw,40px);margin:30px 0 14px}
+.more+nav{grid-template-columns:repeat(7,1fr);gap:12px}
+#about{margin-top:50px;border-top:1px solid #eae4d9;padding:28px 0;color:#475368;font-weight:500;line-height:1.7}
+#about p,details{margin-top:10px}
+summary,#about a{cursor:pointer;color:#123fad;font-weight:750}
+footer{text-align:center;padding:22px 0;color:#475368;font-size:14px}
+a:focus-visible,summary:focus-visible{outline:4px solid #873db0;outline-offset:3px}
+@media(hover:hover){nav a:hover{transform:translateY(-3px);box-shadow:0 7px 14px #37220321}}
+@media(max-width:760px){
+.wrap{width:92%}
+header .wrap,h1{gap:6px}
+h1{font-size:26px}
+h1 span{padding:5px 7px;border-radius:10px}
+header{font-size:15px}
+.badge{font-size:13px;padding:5px 8px}
+.intro{padding:19px 0}
+.intro h2{font-size:clamp(25px,7.4vw,37px)}
+.intro p{font-size:clamp(13px,3.68vw,17px);margin-top:6px}
+strong{display:block}
+nav{grid-template-columns:1fr;gap:12px}
+.hero{padding:5%;font-size:clamp(12px,3.4vw,20px);border-radius:23px;min-height:0;gap:6px}
+.hero b{font-size:clamp(48px,14vw,74px)}
+.hero img{width:42%}
+.more{margin:21px 0 12px}
+.more+nav{grid-template-columns:repeat(4,1fr);gap:8px}
+.more+nav a{border-radius:15px;padding:5px 0 10px}
+#about{font-size:15px;margin-top:32px}
+}
+@media(max-width:350px){.badge{display:none}.hero img{width:39%}}
+@media(prefers-color-scheme:dark){
+body{background:#101932;color:#fff9e7}
+.intro p,#about,footer{color:#dae1ef}
+nav a{color:#071641}
+em,strong,summary,#about a{color:#92caff}
+}
+h1,h2,nav,header{letter-spacing:-.045em}
+.hero b,.intro h2,h1,.more{-webkit-text-stroke:.035em}
+.hero span{letter-spacing:-.05em}
+@media(max-width:370px){.badge{display:none}}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="logo"><div class="mark">깡</div><h1>깡다고 초등 학습 게임</h1></div>
-  <p class="brandline"><b>"걍다고 하자~"</b> 가볍게 시작해서, 끝까지 해내는 <b>깡다구</b>로!
-  <span class="sub">깡다고는 가벼운 시작과 끈기를 함께 담은 이름이에요. 일단 한 판, 매일 조금씩.</span></p>
-  <p class="tag">깡다고는 초등학생이 게임처럼 즐기며 공부할 수 있는 무료 학습 서비스를 만드는 곳입니다. 아래에서 원하는 서비스를 골라 들어가세요.</p>
-  <div class="grid">
-    <a class="card" href="https://math.kkangdago.com/">
-      <span class="badge">수학 게임</span>
-      <h2>깡다고 수학</h2>
-      <p>초등학교 1학년 1학기부터 6학년 2학기까지, 학기별 교과 과정에 맞춘 무료 연산 게임. 시간제한과 10연속 정답 도전으로 재미있게 연습해요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <a class="card" href="https://eng.kkangdago.com/">
-      <span class="badge">영어 게임</span>
-      <h2>깡다고 영어</h2>
-      <p>알파벳부터 기초 문법까지, 초등학교 학기별 교과 어휘에 맞춘 무료 영어 게임. 단어 뜻 맞히기와 빈칸 채우기로 재미있게 연습해요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <a class="card" href="https://kor.kkangdago.com/">
-      <span class="badge">국어 게임</span>
-      <h2>깡다고 국어</h2>
-      <p>맞춤법, 속담·사자성어, 어휘력까지. 초등학교 학기별 국어 교과에 맞춘 무료 퀴즈 게임으로 우리말 실력을 키워요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <a class="card" href="https://hanja.kkangdago.com/">
-      <span class="badge">한자 게임</span>
-      <h2>깡다고 한자</h2>
-      <p>8급부터 5급까지 급수별 한자 퀴즈. 훈음 맞히기로 한자 자격증 준비와 어휘력을 함께 잡아요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <a class="card" href="https://coding.kkangdago.com/">
-      <span class="badge">코딩 게임</span>
-      <h2>깡다고 코딩</h2>
-      <p>순서 맞히기, 반복과 조건 개념까지. 블록 코딩 기초를 퀴즈로 배우는 초등 코딩 입문 게임이에요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <a class="card" href="https://science.kkangdago.com/">
-      <span class="badge">과학 게임</span>
-      <h2>깡다고 과학</h2>
-      <p>동물·식물부터 전기와 우주까지, 초등학교 학기별 과학 단원에 맞춘 무료 퀴즈 게임이에요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <a class="card" href="https://history.kkangdago.com/">
-      <span class="badge">한국사 게임</span>
-      <h2>깡다고 한국사</h2>
-      <p>역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <a class="card" href="https://typing.kkangdago.com/">
-      <span class="badge">타자 게임</span>
-      <h2>깡다고 타자</h2>
-      <p>낱말부터 문장까지 단계별 타자연습. 속도와 정확도를 재면서 컴퓨터 자판과 친해져요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <a class="card" href="https://clock.kkangdago.com/">
-      <span class="badge">시계 게임</span>
-      <h2>깡다고 시계</h2>
-      <p>아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요.</p>
-      <div class="go">게임 하러 가기 →</div>
-    </a>
-    <div class="card soon-card">
-      <span class="badge soon">준비 중</span>
-      <h2>다음 서비스</h2>
-      <p>새로운 서비스를 준비하고 있어요. 완성되면 이곳에 추가됩니다.</p>
-    </div>
-  </div>
-  <section class="about">
-    <h2>깡다고 소개</h2>
-    <p>깡다고(kkangdago.com)는 초등학생 자녀를 둔 부모가 직접 만든 무료 학습 게임 포탈입니다. 아이가 억지로 문제집을 푸는 대신, 짧은 시간에 게임처럼 반복 연습할 수 있는 서비스를 하나씩 만들어 공개하고 있어요.</p>
-    <p>이름 "깡다고"에는 두 가지 뜻을 담았어요. "걍다고 하자~"처럼 부담 없이 가볍게 시작하자는 뜻과, 한번 시작하면 끝까지 해내는 "깡다구"예요. 공부는 거창하게 마음먹을 때보다, 일단 가볍게 한 판 시작해서 매일 조금씩 이어갈 때 습관이 되니까요.</p>
-    <p>모든 게임은 초등학교 교과 과정을 학기 단위(1학년 1학기부터 6학년 2학기까지 12단계)로 나눠 구성했습니다. 지금 학기에 배우는 내용을 골라 연습할 수 있고, 다음 학기 내용을 미리 맛보거나 지난 학기 내용을 복습하는 데도 쓸 수 있어요. 문제마다 시간제한이 있고 10문제를 연속으로 맞히면 도전 성공으로 표시돼, 아이 스스로 목표를 세우고 반복하게 됩니다.</p>
-    <p>현재 깡다고 수학, 깡다고 영어, 깡다고 국어, 깡다고 한자, 깡다고 코딩, 깡다고 과학, 깡다고 한국사, 깡다고 타자, 깡다고 시계를 운영하고 있으며, 각 게임 페이지에는 단계별 학습 안내를 함께 실어 부모님이 아이의 학습 범위를 확인하실 수 있게 했습니다. 회원가입 없이 누구나 무료로 이용할 수 있습니다.</p>
-  </section>
-  <footer>
-    kkangdago.com · 깡다고<br />
-    <a href="/privacy.html">개인정보처리방침</a>
-  </footer>
+<header><div class="wrap">
+<h1><span aria-hidden="true">깡</span> 깡다고</h1>
+<span class="badge">초등 학습 놀이터</span>
+<a href="#about">깡다고 소개 ↗</a>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<h2>걍 다 <em>GO!</em> 깡다구 있게!</h2>
+<p>깡다고는 가벼운 시작과 끈기를 함께 담은 이름이에요. <strong>일단 한 판, 매일 조금씩.</strong></p>
 </div>
+<nav aria-label="추천 과목">
+<a class="hero" href="https://math.kkangdago.com/">
+<img src="assets/home/subject-0.webp" alt="">
+<b>수학</b>
+<span>연산 10문제 연속 정답에 도전!</span>
+<span class="go">도전하기 →</span>
+</a>
+<a class="hero" href="https://eng.kkangdago.com/">
+<img src="assets/home/subject-1.webp" alt="">
+<b>영어</b>
+<span>단어 맞히기와 빈칸 채우기</span>
+<span class="go">도전하기 →</span>
+</a>
+</nav>
+<h2 class="more">다른 과목도 도전해요</h2>
+<nav aria-label="다른 과목">
+<a href="https://kor.kkangdago.com/" title="맞춤법, 속담·사자성어, 어휘력까지. 초등학교 학기별 국어 교과에 맞춘 무료 퀴즈 게임으로 우리말 실력을 키워요."><img src="assets/home/subject-2.webp" alt="">국어</a>
+<a href="https://hanja.kkangdago.com/" title="8급부터 5급까지 급수별 한자 퀴즈. 훈음 맞히기로 한자 자격증 준비와 어휘력을 함께 잡아요."><img src="assets/home/subject-3.webp" alt="">한자</a>
+<a href="https://coding.kkangdago.com/" title="순서 맞히기, 반복과 조건 개념까지. 블록 코딩 기초를 퀴즈로 배우는 초등 코딩 입문 게임이에요."><img src="assets/home/subject-4.webp" alt="">코딩</a>
+<a href="https://science.kkangdago.com/" title="동물·식물부터 전기와 우주까지, 초등학교 학기별 과학 단원에 맞춘 무료 퀴즈 게임이에요."><img src="assets/home/subject-5.webp" alt="">과학</a>
+<a href="https://history.kkangdago.com/" title="역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요."><img src="assets/home/subject-6.webp" alt="">한국사</a>
+<a href="https://typing.kkangdago.com/" title="낱말부터 문장까지 단계별 타자연습. 속도와 정확도를 재면서 컴퓨터 자판과 친해져요."><img src="assets/home/subject-7.webp" alt="">타자</a>
+<a href="https://clock.kkangdago.com/" title="아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요."><img src="assets/home/subject-8.webp" alt="">시계</a>
+</nav>
+<section id="about">
+<h2>깡다고 소개</h2>
+<p>초등학생 자녀를 둔 부모가 만든 무료 학습 놀이터예요. 회원가입 없이 원하는 과목부터 시작해 보세요.</p>
+<p>‘걍 다 GO!’에는 그냥 한번 다 해보자는 가벼운 마음을, ‘깡다구’에는 시작한 일을 끝까지 해내는 끈기를 담았어요.</p>
+<details><summary>과목별 학습 안내</summary>
+<p><a href="https://math.kkangdago.com/">수학</a> 초등학교 1학년 1학기부터 6학년 2학기까지, 학기별 교과 과정에 맞춘 무료 연산 게임. 시간제한과 10연속 정답 도전으로 재미있게 연습해요.</p>
+<p><a href="https://eng.kkangdago.com/">영어</a> 알파벳부터 기초 문법까지, 초등학교 학기별 교과 어휘에 맞춘 무료 영어 게임. 단어 뜻 맞히기와 빈칸 채우기로 재미있게 연습해요.</p>
+<p><a href="https://kor.kkangdago.com/">국어</a> 맞춤법, 속담·사자성어, 어휘력까지. 초등학교 학기별 국어 교과에 맞춘 무료 퀴즈 게임으로 우리말 실력을 키워요.</p>
+<p><a href="https://hanja.kkangdago.com/">한자</a> 8급부터 5급까지 급수별 한자 퀴즈. 훈음 맞히기로 한자 자격증 준비와 어휘력을 함께 잡아요.</p>
+<p><a href="https://coding.kkangdago.com/">코딩</a> 순서 맞히기, 반복과 조건 개념까지. 블록 코딩 기초를 퀴즈로 배우는 초등 코딩 입문 게임이에요.</p>
+<p><a href="https://science.kkangdago.com/">과학</a> 동물·식물부터 전기와 우주까지, 초등학교 학기별 과학 단원에 맞춘 무료 퀴즈 게임이에요.</p>
+<p><a href="https://history.kkangdago.com/">한국사</a> 역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요.</p>
+<p><a href="https://typing.kkangdago.com/">타자</a> 낱말부터 문장까지 단계별 타자연습. 속도와 정확도를 재면서 컴퓨터 자판과 친해져요.</p>
+<p><a href="https://clock.kkangdago.com/">시계</a> 아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요.</p>
+</details>
+</section>
+<footer>kkangdago.com · 깡다고　<a href="/privacy.html">개인정보처리방침</a></footer>
+</main>
 </body>
 </html>
