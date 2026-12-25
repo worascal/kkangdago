@@ -83,6 +83,20 @@ h1,h2,nav,header{letter-spacing:-.045em}
 .hero span{letter-spacing:-.05em}
 @media(max-width:370px){.badge{display:none}}
 
+@media (min-width:761px) and (hover:hover) and (pointer:fine){
+  header, h1, h2, .hero b, .more + nav {
+    font-weight:400;
+    letter-spacing:-.01em;
+    -webkit-text-stroke:0;
+  }
+  .hero b{font-size:clamp(60px,8vw,96px)}
+  .hero span:not(.go){
+    font-family:'Pretendard Variable','Malgun Gothic',sans-serif;
+    font-weight:650;
+    letter-spacing:-.025em;
+  }
+  .intro em{font-weight:800}
+}
 </style>
 </head>
 <body>
