@@ -22,6 +22,9 @@
   .mark{width:56px;height:56px;border-radius:16px;background:var(--navy);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
   h1{font-size:34px;margin:0;letter-spacing:-.02em}
   .tag{color:var(--sub);margin:14px 0 36px;font-size:17px;line-height:1.6}
+  .brandline{margin:18px 0 0;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);font-size:17px;line-height:1.65}
+  .brandline b{color:var(--coral)}
+  .brandline .sub{display:block;color:var(--sub);font-size:14.5px;margin-top:4px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
   .card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .12s}
   a.card:hover{transform:translateY(-3px)}
@@ -46,6 +49,8 @@
 <body>
 <div class="wrap">
   <div class="logo"><div class="mark">깡</div><h1>깡다고</h1></div>
+  <p class="brandline"><b>"걍다고 하자~"</b> 가볍게 시작해서, 끝까지 해내는 <b>깡다구</b>로!
+  <span class="sub">깡다고는 가벼운 시작과 끈기를 함께 담은 이름이에요. 일단 한 판, 매일 조금씩.</span></p>
   <p class="tag">깡다고는 초등학생이 게임처럼 즐기며 공부할 수 있는 무료 학습 서비스를 만드는 곳입니다. 아래에서 원하는 서비스를 골라 들어가세요.</p>
   <div class="grid">
     <a class="card" href="https://math.kkangdago.com/">
@@ -60,6 +65,48 @@
       <p>알파벳부터 기초 문법까지, 초등학교 학기별 교과 어휘에 맞춘 무료 영어 게임. 단어 뜻 맞히기와 빈칸 채우기로 재미있게 연습해요.</p>
       <div class="go">게임 하러 가기 →</div>
     </a>
+    <a class="card" href="https://kor.kkangdago.com/">
+      <span class="badge">국어 게임</span>
+      <h2>깡다고 국어</h2>
+      <p>맞춤법, 속담·사자성어, 어휘력까지. 초등학교 학기별 국어 교과에 맞춘 무료 퀴즈 게임으로 우리말 실력을 키워요.</p>
+      <div class="go">게임 하러 가기 →</div>
+    </a>
+    <a class="card" href="https://hanja.kkangdago.com/">
+      <span class="badge">한자 게임</span>
+      <h2>깡다고 한자</h2>
+      <p>8급부터 5급까지 급수별 한자 퀴즈. 훈음 맞히기로 한자 자격증 준비와 어휘력을 함께 잡아요.</p>
+      <div class="go">게임 하러 가기 →</div>
+    </a>
+    <a class="card" href="https://coding.kkangdago.com/">
+      <span class="badge">코딩 게임</span>
+      <h2>깡다고 코딩</h2>
+      <p>순서 맞히기, 반복과 조건 개념까지. 블록 코딩 기초를 퀴즈로 배우는 초등 코딩 입문 게임이에요.</p>
+      <div class="go">게임 하러 가기 →</div>
+    </a>
+    <a class="card" href="https://science.kkangdago.com/">
+      <span class="badge">과학 게임</span>
+      <h2>깡다고 과학</h2>
+      <p>동물·식물부터 전기와 우주까지, 초등학교 학기별 과학 단원에 맞춘 무료 퀴즈 게임이에요.</p>
+      <div class="go">게임 하러 가기 →</div>
+    </a>
+    <a class="card" href="https://history.kkangdago.com/">
+      <span class="badge">한국사 게임</span>
+      <h2>깡다고 한국사</h2>
+      <p>역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요.</p>
+      <div class="go">게임 하러 가기 →</div>
+    </a>
+    <a class="card" href="https://typing.kkangdago.com/">
+      <span class="badge">타자 게임</span>
+      <h2>깡다고 타자</h2>
+      <p>낱말부터 문장까지 단계별 타자연습. 속도와 정확도를 재면서 컴퓨터 자판과 친해져요.</p>
+      <div class="go">게임 하러 가기 →</div>
+    </a>
+    <a class="card" href="https://clock.kkangdago.com/">
+      <span class="badge">시계 게임</span>
+      <h2>깡다고 시계</h2>
+      <p>아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요.</p>
+      <div class="go">게임 하러 가기 →</div>
+    </a>
     <div class="card soon-card">
       <span class="badge soon">준비 중</span>
       <h2>다음 서비스</h2>
@@ -71,16 +118,8 @@
     <p>깡다고(kkangdago.com)는 초등학생 자녀를 둔 부모가 직접 만든 무료 학습 게임 포탈입니다. 아이가 억지로 문제집을 푸는 대신, 짧은 시간에 게임처럼 반복 연습할 수 있는 서비스를 하나씩 만들어 공개하고 있어요.</p>
     <p>이름 "깡다고"에는 두 가지 뜻을 담았어요. "걍다고 하자~"처럼 부담 없이 가볍게 시작하자는 뜻과, 한번 시작하면 끝까지 해내는 "깡다구"예요. 공부는 거창하게 마음먹을 때보다, 일단 가볍게 한 판 시작해서 매일 조금씩 이어갈 때 습관이 되니까요.</p>
     <p>모든 게임은 초등학교 교과 과정을 학기 단위(1학년 1학기부터 6학년 2학기까지 12단계)로 나눠 구성했습니다. 지금 학기에 배우는 내용을 골라 연습할 수 있고, 다음 학기 내용을 미리 맛보거나 지난 학기 내용을 복습하는 데도 쓸 수 있어요. 문제마다 시간제한이 있고 10문제를 연속으로 맞히면 도전 성공으로 표시돼, 아이 스스로 목표를 세우고 반복하게 됩니다.</p>
-    <p>현재 깡다고 수학(초등 연산 게임)과 깡다고 영어(초등 어휘·기초 문법 게임)를 운영하고 있으며, 각 게임 페이지에는 학기별 학습 안내와 예시 문제를 함께 실어 부모님이 아이의 학습 범위를 확인하실 수 있게 했습니다. 회원가입 없이 누구나 무료로 이용할 수 있습니다.</p>
+    <p>현재 깡다고 수학, 깡다고 영어, 깡다고 국어, 깡다고 한자, 깡다고 코딩, 깡다고 과학, 깡다고 한국사, 깡다고 타자, 깡다고 시계를 운영하고 있으며, 각 게임 페이지에는 단계별 학습 안내를 함께 실어 부모님이 아이의 학습 범위를 확인하실 수 있게 했습니다. 회원가입 없이 누구나 무료로 이용할 수 있습니다.</p>
   </section>
-  <div class="accounts">
-    <b>운영 계정</b>
-    <a href="https://www.instagram.com/godwoong.baseball/" rel="noopener">인스타그램 @godwoong.baseball</a>
-    <a href="https://www.instagram.com/30s_daily_briefing/" rel="noopener">@30s_daily_briefing</a>
-    <a href="https://www.instagram.com/basemen.lab/" rel="noopener">@basemen.lab</a>
-    <a href="https://www.instagram.com/bundanglove/" rel="noopener">@bundanglove</a>
-    <a href="https://www.instagram.com/gwachonwang/" rel="noopener">@gwachonwang</a>
-  </div>
   <footer>
     kkangdago.com · 깡다고<br />
     <a href="/privacy.html">개인정보처리방침</a>
