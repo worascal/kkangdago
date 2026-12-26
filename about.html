@@ -1,90 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>소개 – kkangdago Signal</title>
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-Q97TRX9844"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>깡다고 소개 | 초등 무료 학습 놀이터</title>
+<meta name="description" content="깡다고 이름의 뜻과 초등 수학·영어 단원별 문제, 예시 풀이, 시간제한 설정 등 학습 방법을 소개합니다." />
+<link rel="canonical" href="https://www.kkangdago.com/about.html" />
+<meta property="og:title" content="깡다고 소개 | 초등 무료 학습 놀이터" />
+<meta property="og:description" content="깡다고 이름의 뜻과 초등 수학·영어 단원별 문제, 예시 풀이, 시간제한 설정 등 학습 방법을 소개합니다." />
+<meta property="og:url" content="https://www.kkangdago.com/about.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d3a6e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffc93c' font-family='sans-serif' font-weight='bold'%3E깡%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
-  :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #22263a;
-    --accent: #4f8ef7;
-    --text: #e2e8f0;
-    --muted: #8892a4;
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf1;color:#071641;font:700 17px/1.5 'Pretendard Variable','Malgun Gothic',sans-serif;word-break:keep-all}
+.wrap{width:min(94%,1160px);margin:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2,nav,header{font-family:Jua,'Pretendard Variable',sans-serif;font-weight:900;line-height:1.15}
+header{border-bottom:1px solid #eae4d9;font-size:21px}
+header .wrap,h1{display:flex;align-items:center;gap:12px}
+header .wrap{padding:13px 0}
+header a{margin-left:auto}
+h1{font-size:38px}
+h1 span,.badge,.go{display:inline-block;border-radius:14px;background:#091d51;color:#ffd244;padding:8px 10px}
+.badge{background:#ffda4b;color:#091d51;border-radius:40px;padding:6px 14px;font-size:18px}
+.intro{padding:26px 1%}
+.intro h2{font-size:clamp(32px,5vw,60px)}
+em,strong{color:#1249dc;font-style:normal;display:inline-block}
+em{position:relative;font:inherit}
+em:after{content:'';position:absolute;left:-4%;bottom:1%;height:7%;width:110%;background:#ffcb21;border-radius:80%;transform:rotate(-3deg)}
+.intro p{margin-top:10px;color:#49586a;font-size:clamp(16px,1.75vw,21px)}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:white;border-radius:22px;box-shadow:0 4px 9px #37220312;padding:9px 0 16px;font-size:clamp(20px,2.4vw,30px)}
+nav img{width:77%;display:block}
+.hero{align-items:flex-start;padding:6% 4.5%;background:linear-gradient(140deg,#bef2ff,#91dcff);border-radius:32px;box-shadow:none;font-size:clamp(12px,1.47vw,19px);gap:10px;min-height:clamp(222px,26vw,325px)}
+.hero:last-child{background:linear-gradient(140deg,#fff1a8,#ffdb58)}
+.hero img{position:absolute;right:1%;width:47%;height:96%;object-fit:contain;top:2%}
+.hero b{font-size:clamp(60px,8vw,105px);font-weight:900;line-height:1}
+.hero span{position:relative}
+.go{margin-top:4%;font-size:1.4em;color:white;background:#1045da;padding:.45em 1.1em;border-radius:50px}
+.hero:last-child .go{background:#091d51}
+.more{font-size:clamp(26px,3vw,40px);margin:30px 0 14px}
+.more+nav{grid-template-columns:repeat(7,1fr);gap:12px}
+#about{margin-top:50px;border-top:1px solid #eae4d9;padding:28px 0;color:#475368;font-weight:500;line-height:1.7}
+#about p,details{margin-top:10px}
+summary,#about a{cursor:pointer;color:#123fad;font-weight:750}
+footer{text-align:center;padding:22px 0;color:#475368;font-size:14px}
+a:focus-visible,summary:focus-visible{outline:4px solid #873db0;outline-offset:3px}
+@media(hover:hover){nav a:hover{transform:translateY(-3px);box-shadow:0 7px 14px #37220321}}
+@media(max-width:760px){
+.wrap{width:92%}
+header .wrap,h1{gap:6px}
+h1{font-size:26px}
+h1 span{padding:5px 7px;border-radius:10px}
+header{font-size:15px}
+.badge{font-size:13px;padding:5px 8px}
+.intro{padding:19px 0}
+.intro h2{font-size:clamp(25px,7.4vw,37px)}
+.intro p{font-size:clamp(13px,3.68vw,17px);margin-top:6px}
+strong{display:block}
+nav{grid-template-columns:1fr;gap:12px}
+.hero{padding:5%;font-size:clamp(12px,3.4vw,20px);border-radius:23px;min-height:0;gap:6px}
+.hero b{font-size:clamp(48px,14vw,74px)}
+.hero img{width:42%}
+.more{margin:21px 0 12px}
+.more+nav{grid-template-columns:repeat(4,1fr);gap:8px}
+.more+nav a{border-radius:15px;padding:5px 0 10px}
+#about{font-size:15px;margin-top:32px}
+}
+@media(max-width:350px){.badge{display:none}.hero img{width:39%}}
+@media(prefers-color-scheme:dark){
+body{background:#101932;color:#fff9e7}
+.intro p,#about,footer{color:#dae1ef}
+nav a{color:#071641}
+em,strong,summary,#about a{color:#92caff}
+}
+h1,h2,nav,header{letter-spacing:-.045em}
+.hero b,.intro h2,h1,.more{-webkit-text-stroke:.035em}
+.hero span{letter-spacing:-.05em}
+@media(max-width:370px){.badge{display:none}}
+
+@media (min-width:761px) and (hover:hover) and (pointer:fine){
+  header, h1, h2, .hero b, .more + nav {
+    font-weight:400;
+    letter-spacing:-.01em;
+    -webkit-text-stroke:0;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif; min-height: 100vh; line-height: 1.7; }
-  a { color: var(--accent); text-decoration: none; }
-  .header { background: linear-gradient(135deg, #0d1b4b 0%, #1a1d27 60%, #0f1117 100%); padding: 24px 20px; border-bottom: 1px solid #2a2f45; }
-  .header-inner { max-width: 760px; margin: 0 auto; }
-  .logo { font-size: 20px; font-weight: 800; color: #fff; }
-  .logo span { color: var(--accent); }
-  .breadcrumb { margin-top: 8px; font-size: 13px; color: var(--muted); }
-  .main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
-  h1 { font-size: 22px; font-weight: 800; margin-bottom: 16px; }
-  section { background: var(--surface); border: 1px solid #2a2f45; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
-  h2 { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
-  p, li { font-size: 13.5px; color: var(--text); }
-  ul { margin-left: 18px; margin-top: 6px; }
-  li { margin-bottom: 4px; }
-  .footer { text-align: center; padding: 20px; font-size: 11px; color: #4a5068; border-top: 1px solid #1e2235; }
-  .footer a { color: #6b7a99; margin: 0 8px; }
+  .hero b{font-size:clamp(60px,8vw,96px)}
+  .hero span:not(.go){
+    font-family:'Pretendard Variable','Malgun Gothic',sans-serif;
+    font-weight:650;
+    letter-spacing:-.025em;
+  }
+}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2869718539906266" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"깡다고 소개 | 초등 무료 학습 놀이터","url":"https://www.kkangdago.com/about.html","description":"깡다고 이름의 뜻과 초등 수학·영어 단원별 문제, 예시 풀이, 시간제한 설정 등 학습 방법을 소개합니다.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"깡다고","url":"https://www.kkangdago.com/"}}</script>
 </head>
 <body>
-<div class="header">
-  <div class="header-inner">
-    <a class="logo" href="/">kkang<span>dago</span> Signal</a>
-    <div class="breadcrumb"><a href="/">홈</a> &gt; 소개</div>
-  </div>
-</div>
-
-<div class="main">
-  <h1>kkangdago Signal 소개</h1>
-
-  <section>
-    <h2>무엇을 하는 사이트인가요</h2>
-    <p>kkangdago Signal(kkangdago.com)은 매일 한국 및 미국 증시 개장 전·마감 후, 그날의 주요 뉴스와 시장 동향을 정리해 보여주는 시황 브리핑 사이트입니다. "걍~다고"라는 이름처럼, 복잡한 시장 정보를 빠르게 훑어볼 수 있도록 정리하는 것을 목표로 합니다.</p>
-  </section>
-
-  <section>
-    <h2>콘텐츠 제작 방법론</h2>
-    <p>매 브리핑은 다음과 같은 과정을 거쳐 제작됩니다.</p>
-    <ul>
-      <li>시황·이슈 관련 정성적 분석은 네이버 뉴스 검색 API에서 수집한 기사를 근거로 작성합니다.</li>
-      <li>코스피·코스닥·환율·미국 3대 지수·금리·원자재·가상자산 등 실제 수치는 Yahoo Finance 실시간 시세 API에서 직접 조회하며, 기사에서 발췌한 수치를 사용하지 않습니다.</li>
-      <li>외국인·기관 순매수 동향은 키움증권 Open API를 통해 조회합니다.</li>
-      <li>모든 종목 관련 언급은 실제 수집된 뉴스 기사 또는 공개 시세 데이터에 근거하며, 근거 없는 추천은 포함하지 않는 것을 원칙으로 합니다.</li>
-      <li>매일 정해진 시간(한국 장전 08:10, 장초반 10:00, 장중 12:00, 장마감 임박 14:30, 장마감 15:35 KST)에 자동으로 생성·게시됩니다.</li>
-    </ul>
-    <p style="margin-top:10px">콘텐츠 생성에 AI를 활용하는 만큼, 정보의 정확성과 투자 판단에 대한 책임은 전적으로 이용자 본인에게 있다는 점을 분명히 안내드립니다. 자세한 내용은 각 브리핑 하단의 투자 유의사항 및 <a href="/privacy.html">개인정보처리방침</a>을 참고해 주세요.</p>
-  </section>
-
-  <section>
-    <h2>제공 콘텐츠</h2>
-    <ul>
-      <li>한국 증시 장전 브리핑 / 장마감 브리핑 (매 평일 자동 업데이트)</li>
-      <li>미국 증시 장전 브리핑 / 장마감 브리핑 (us/ 경로)</li>
-      <li>일별 아카이브 — 과거 브리핑을 날짜별로 열람 가능</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>운영 및 문의</h2>
-    <p>본 사이트는 개인이 운영하는 비상업적 정보 제공 프로젝트로 시작되었습니다. 사이트 운영, 콘텐츠, 광고 관련 문의는 아래 이메일로 연락해 주세요.</p>
-    <p>이메일: worascal@gmail.com</p>
-  </section>
-
-  <section>
-    <h2>투자 유의사항</h2>
-    <p>본 사이트의 모든 콘텐츠는 정보 제공 목적이며 투자 권유나 종목 추천이 아닙니다. 투자 판단과 그 결과에 대한 책임은 이용자 본인에게 있으며, 주식 투자에는 원금 손실의 위험이 있습니다.</p>
-  </section>
-</div>
-
-<div class="footer">
-  <a href="/">홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a><br><br>
-  kkangdago.com · 투자는 본인 책임
-</div>
-</body>
-</html>
+<header><div class="wrap">
+<h1><span aria-hidden="true">깡</span> 깡다고</h1>
+<span class="badge">초등 학습 놀이터</span>
+<a href="/">홈으로 ↗</a>
+</div></header>
+<main class="wrap">
+<div class="intro"><h2>깡다고 <em>소개</em></h2><p>초등학생 자녀를 둔 부모가 만든 무료 학습 놀이터예요.</p></div>
+<section id="about" style="margin-top:0">
+<h2>가볍게 시작하고, 끝까지 해내요</h2>
+<p>‘걍 다 GO!’처럼 부담 없이 시작하고, 어려운 문제도 깡다구 있게 다시 풀어 보자는 뜻을 담았어요.</p>
+<h2 style="margin-top:32px">오늘은 무엇을 연습할까요?</h2>
+<p>회원가입 없이 학년과 학기를 골라 보세요. 학습 상세 안내에서 예시 문제와 풀이를 확인하고, 연습할 단원 옆의 ‘도전하기’를 누르면 바로 시작할 수 있어요.</p>
+<p><a href="https://math.kkangdago.com/">수학 연산</a>에서는 구구단과 분수 계산을, <a href="https://eng.kkangdago.com/">영어 퀴즈</a>에서는 단어 뜻과 문장 표현을 연습해요.</p>
+<h2 style="margin-top:32px">부모님과 함께</h2>
+<p>처음에는 시간제한을 끄고 아이가 풀이를 설명하도록 기다려 주세요. 익숙해지면 수학과 영어에서 10문제 연속 정답에 도전해 보세요.</p>
+<p><a href="/">국어·한자·코딩 등 전체 과목 보기 →</a></p></section>
+<footer><a href="/">깡다고 홈</a> · <a href="/privacy.html">개인정보처리방침</a></footer></main></body></html>
