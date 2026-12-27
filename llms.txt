@@ -1,0 +1,19 @@
+# 깡다고 (kkangdago.com)
+
+> 초등 1~6학년을 위한 무료 학습 퀴즈 게임 사이트. 회원가입 없이 바로 플레이할 수 있고, 닉네임만으로 학년별 랭킹에 참여할 수 있다.
+
+## 과목
+- [수학](https://math.kkangdago.com/): 초등 1~6학년 학기별 연산 연습, 문장제 심화 포함
+- [영어](https://eng.kkangdago.com/): 초등 1~6학년 영어 단어·문장·기초 문법 퀴즈
+- [국어](https://kor.kkangdago.com/): 맞춤법·속담·사자성어·어휘 퀴즈
+- [한자](https://hanja.kkangdago.com/): 한자 8급~4급 급수별 퀴즈
+- [코딩](https://coding.kkangdago.com/): 순서·패턴·반복·조건·변수 기초 코딩 퀴즈
+- [과학](https://science.kkangdago.com/): 초등 학기별 과학 단원 복습 퀴즈
+- [한국사](https://history.kkangdago.com/): 위인·문화재·연표·역사 사건 퀴즈
+- [타자](https://typing.kkangdago.com/): 한글 낱말·문장·속담 타자 연습
+- [시계](https://clock.kkangdago.com/): 아날로그 시계 읽기·시간 계산·달력 퀴즈
+
+## 특징
+- 전 과목 무료, 회원가입 없음
+- 학년별 랭킹(자기 학년 단원에서만 순위 집계), 오늘의 도전, 출석 도장, 깡코인 적립
+- 모바일·태블릿·PC 브라우저에서 설치 없이 플레이
