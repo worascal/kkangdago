@@ -280,12 +280,10 @@ nav[aria-label="추천 과목"]{grid-template-columns:1fr 1fr;gap:10px}
 }
 </style>
 
-<!-- kk-portal-daily-stamp-compact (시안, 미배포): 모바일 오늘의 도전·출석 도장 높이를 수학·영어 카드(148px)와 동일하게.
-     크림 고정 + 모바일 2열 B안(수학·영어 상단) 기준. 포털 index.html <style>/* kk-hero-pc-shrink */
-@media(min-width:641px){.hero{min-height:220px;padding:4% 4.5%}.hero b{font-size:clamp(48px,6vw,76px)}.hero img{width:38%;height:88%;top:6%}}
+<!-- kk-portal-daily-stamp-compact: 모바일 오늘의 도전·출석 도장 높이를 수학·영어 카드(148px)와 동일하게. -->
+<style>/* kk-hero-pc-shrink: PC 수학·영어 카드 축소 (주석 밖에 있어야 적용됨) */
+@media(min-width:761px){.hero{min-height:220px;padding:22px 4.5%}.hero b{font-size:clamp(48px,5.5vw,70px)}.hero img{width:38%;height:88%;top:6%}}
 </style>
-</head> 앞에 삽입.
-     출석 한 달 보기를 펼치면 그때만 카드가 늘어나 달력이 잘리지 않음. -->
 <style>
 @media(max-width:760px){
 .daily-grid{gap:10px}
@@ -404,6 +402,30 @@ main.wrap>footer{order:7}
 .daily-grades button.sel{border-color:#1249dc;background:#e8f1ff;color:#1249dc}
 .daily-err{color:#e5484d;font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
 .daily-score{font-family:Jua,'Pretendard Variable',sans-serif;font-size:52px;text-align:center;margin:14px 0 2px}
+</style>
+<style>/* kk-daily-card-clip-fix 2026-12-28: 모바일 오늘의 도전·출석 카드 잘림 수정.
+   compact 크기를 기본 CSS 뒤에서 다시 선언하고, 높이는 min-height만 둬서
+   내용이 길어져도 버튼·기록 문구가 잘리지 않게 함. */
+@media(max-width:760px){
+.daily-grid{gap:10px}
+.daily-grid .daily-card,.daily-grid .stamp-card{height:auto;min-height:148px;padding:11px 14px;border-radius:20px;overflow:hidden}
+.daily-card .daily-badge{padding:3px 10px;font-size:13px}
+.daily-card .daily-date{font-size:13px}
+.daily-card h3{margin-top:6px;font-size:29px;line-height:1.1}
+.daily-card .daily-sub{display:none}
+.daily-card .daily-row{margin-top:8px;gap:10px;flex-wrap:nowrap}
+.daily-card .daily-go{padding:8px 15px;font-size:16px;white-space:nowrap}
+.daily-card .daily-rec{font-size:12.5px;line-height:1.35}
+.stamp-card .stamp-top h3{font-size:21px}
+.stamp-card .stamp-streak{padding:3px 10px;font-size:12px;white-space:nowrap}
+.stamp-card .stamp-week{gap:4px;margin-top:7px}
+.stamp-card .stamp-dot{width:34px;height:34px;margin-bottom:2px;font-size:16px}
+.stamp-card .stamp-day{font-size:12px}
+.stamp-card .stamp-toggle{margin-top:2px;padding:2px 10px;font-size:12.5px;line-height:1.2}
+.stamp-card .stamp-note{display:none}
+.stamp-card:has(.stamp-monthwrap.open){overflow:visible}
+.stamp-card:has(.stamp-monthwrap.open) .stamp-note{display:block}
+}
 </style>
 <div class="daily-grid">
 <section class="daily-card" aria-label="오늘의 도전">
