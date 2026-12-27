@@ -259,7 +259,11 @@ html[data-kk-theme="dark"] .identity>svg{color:#80adff}
  ]
 }
 </script>
-</head>
+<style>/* kk-portal-width-v3: 본문 860px + 제목 얇게 */
+.wrap{width:min(92%,860px)}
+.intro h2{font-family:'Pretendard Variable','Malgun Gothic',sans-serif;font-weight:750;letter-spacing:-.035em;-webkit-text-stroke:0;font-size:clamp(30px,4.2vw,50px)}
+@media(max-width:760px){.wrap{width:92%}.intro h2{font-size:clamp(25px,7.4vw,37px)}}
+</style></head>
 <body>
 <header><div class="wrap">
 <h1 class="identity" aria-label="깡다고"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 122" fill="currentColor" aria-hidden="true">
@@ -578,7 +582,7 @@ function unlockScroll(){scrollLockCount=Math.max(0,scrollLockCount-1);if(scrollL
 function askIdentity(onDone){
   var sel=grade()||3;
   var wrap=document.createElement("div");wrap.className="daily-modal";
-  wrap.innerHTML='<div class="daily-box"><h3>'+(nickname()?"닉네임 바꾸기":"닉네임을 정해주세요")+'</h3>'+
+  wrap.innerHTML='<div class="daily-box"><h3>'+(nickname()?"닉네임 바꾸기":"닉네임을 정해주세요")+'</h3><p class="kk-privacy-notice" style="margin:8px 0 12px;color:#555;font-size:14px;line-height:1.5">닉네임·학년·점수는 서버에 저장돼 순위표에 보여요. 실명은 쓰지 마세요. 보호자와 함께 정해주세요. 정하지 않으면 브라우저에만 저장돼요.</p>'+
     '<input class="daily-input" id="dailyNick" maxlength="12" value="'+esc(nickname())+'" autocomplete="off">'+
     '<div style="margin-top:14px;font-weight:800">내 학년</div><div class="daily-grades" id="dailyGrades">'+
     [1,2,3,4,5,6].map(function(x){return '<button type="button" data-g="'+x+'">'+x+'학년</button>';}).join("")+
