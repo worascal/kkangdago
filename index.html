@@ -130,6 +130,7 @@ header a,.badge{white-space:nowrap}
 <path fill="#ffd426" d="M20 116Q109 82 198 83L196 78Q194 72 201 75L218 86Q222 90 216 93L195 104Q189 106 191 100L194 95Q112 93 21 121Q15 122 20 116Z"/></svg><b>깡다고<svg viewBox="0 0 150 18" aria-hidden="true"><text x="1" y="15" textLength="148" lengthAdjust="spacing" fill="currentColor" font-family="Arial,sans-serif" font-weight="900" font-size="18" stroke="currentColor" stroke-width=".6">KKANGDAGO</text></svg></b></h1>
 <span class="badge">초등 학습 놀이터</span>
 <a href="/about.html">깡다고 소개 ↗</a>
+<button type="button" class="coin-head-chip" id="coinChip" aria-label="깡코인 상세 보기">🪙 <b class="kk-coin-bal">0</b></button>
 </div></header>
 <main class="wrap">
 <div class="intro">
@@ -219,6 +220,8 @@ header a,.badge{white-space:nowrap}
   <p class="stamp-note">방문하면 반쪽 도장, 오늘의 도전까지 마치면 도장이 완성돼요.</p>
 </section>
 </div>
+<div class="coin-detail-modal" id="coinDetail" hidden>
+<div class="coin-detail-box">
 <section class="coin-card" id="coinCard" aria-label="깡코인">
   <div class="coin-top"><h3>깡코인</h3><span class="coin-bal">🪙 0개</span><span class="coin-today">오늘 +0개</span>
   <button type="button" class="coin-set" id="coinSettings">부모 설정</button></div>
@@ -226,6 +229,9 @@ header a,.badge{white-space:nowrap}
   <div class="coin-goal"></div>
   <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 실제 용돈은 부모님과 약속해서 받아요.</p>
 </section>
+<button type="button" class="coin-detail-close" id="coinDetailClose">닫기</button>
+</div>
+</div>
 <script>
 (function(){
 "use strict";
@@ -549,6 +555,16 @@ markVisit();
 .coin-bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b301,#ffd244);border-radius:20px;transition:width .4s}
 .coin-goal{font-size:14px;font-weight:800;color:#7a5a10}
 .coin-note{margin-top:8px;font-size:13px;color:#93702a;font-weight:600}
+.coin-head-chip{display:inline-flex;align-items:center;gap:4px;background:#fff3cf;color:#8a5a00;border:2px solid #f0cf6b;border-radius:40px;padding:5px 13px;font:800 16px 'Pretendard Variable',sans-serif;cursor:pointer;white-space:nowrap}
+.coin-head-chip:active{transform:scale(.96)}
+.coin-detail-modal{position:fixed;inset:0;background:#07164199;z-index:94;display:flex;align-items:center;justify-content:center;padding:16px}
+.coin-detail-modal[hidden]{display:none}
+.coin-detail-box{width:min(460px,100%)}
+.coin-detail-box .coin-card{margin:0}
+.coin-detail-close{width:100%;margin-top:10px;background:#fff;color:#6b7889;border:0;border-radius:50px;padding:13px;font:800 16px 'Pretendard Variable',sans-serif;cursor:pointer}
+@media(max-width:760px){.coin-head-chip{font-size:14px;padding:4px 10px}header .badge{display:none}}
+@media(max-width:410px){.coin-head-chip{font-size:13px;padding:3px 8px}}
+@media(prefers-color-scheme:dark){.coin-head-chip{background:#3a2f10;color:#ffd244;border-color:#8a6d1f}.coin-detail-close{background:#1b2748;color:#c9d4ee}}
 .coin-modal{position:fixed;inset:0;background:#07164199;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px}
 .coin-box{background:#fff;color:#071641;border-radius:24px;width:min(420px,100%);padding:22px 20px;box-shadow:0 18px 50px #0006}
 .coin-box h3{margin:0 0 6px;font-family:Jua,'Pretendard Variable',sans-serif;font-size:26px}
@@ -660,6 +676,13 @@ function openSettings(){
 function init(){
   var btn=document.getElementById("coinSettings");
   if(btn)btn.addEventListener("click",openSettings);
+  var chip=document.getElementById("coinChip"),detail=document.getElementById("coinDetail");
+  if(chip&&detail){
+    chip.addEventListener("click",function(){render();detail.hidden=false;});
+    detail.addEventListener("click",function(e){if(e.target===detail)detail.hidden=true;});
+    var dc=document.getElementById("coinDetailClose");
+    if(dc)dc.addEventListener("click",function(){detail.hidden=true;});
+  }
   render();
   if(nickname()){
     fetch(SB_URL+"/rest/v1/scores?select=score&subject=eq.daily&level=eq.coin&unit=eq."+encodeURIComponent("잔액")+"&device_id=eq."+encodeURIComponent(deviceId()),
