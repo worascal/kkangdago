@@ -227,7 +227,7 @@ header a,.badge{white-space:nowrap}
   <button type="button" class="coin-set" id="coinSettings">부모 설정</button></div>
   <div class="coin-bar"><i style="width:0%"></i></div>
   <div class="coin-goal"></div>
-  <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 실제 용돈은 부모님과 약속해서 받아요.</p>
+  <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 목표를 채우면 약속한 보상을 받아요.</p>
 </section>
 <button type="button" class="coin-detail-close" id="coinDetailClose">닫기</button>
 </div>
@@ -590,13 +590,14 @@ function cookieSet(name,value){try{document.cookie=name+"="+encodeURIComponent(v
 function storeGet(key){var v=cookieGet(key);if(v)return v;try{v=localStorage.getItem(key)||"";}catch(e){v="";}if(v)cookieSet(key,v);return v;}
 function storeSet(key,value){cookieSet(key,value);try{localStorage.setItem(key,value);}catch(e){}}
 function fmt(n){return Number(n||0).toLocaleString("ko-KR");}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function bal(){return parseInt(storeGet("kk-coin-bal"),10)||0;}
 function hist(){try{return JSON.parse(storeGet("kk-coin-hist")||"{}");}catch(e){return {};}}
 function saveHist(h){var keys=Object.keys(h).sort();while(keys.length>21){delete h[keys.shift()];}storeSet("kk-coin-hist",JSON.stringify(h));}
 function todayEarned(){return hist()[TODAY]||0;}
 function weekEarned(){var h=hist(),p=TODAY.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])),dow=(d.getUTCDay()+6)%7,sum=0;
   for(var i=0;i<=dow;i++){var t=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]-i));sum+=h[dateStr(t)]||0;}return sum;}
-function goal(){var g=(storeGet("kk-coin-goal")||"1000:1000").split(":");return {coins:parseInt(g[0],10)||1000,won:parseInt(g[1],10)||1000};}
+function goal(){var g=(storeGet("kk-coin-goal")||"1000:").split(":");var reward="";try{reward=decodeURIComponent(g.slice(1).join(":"));}catch(e){}if(/^[0-9]+$/.test(reward))reward="";return {coins:parseInt(g[0],10)||1000,reward:reward};}
 function nickname(){return storeGet("kk-nickname");}
 function grade(){var g=parseInt(storeGet("kk-grade"),10);return (g>=1&&g<=7)?g:7;}
 function deviceId(){var id=storeGet("kk-device-id");if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+Math.random().toString(36).slice(2,12);storeSet("kk-device-id",id);}return id;}
@@ -613,8 +614,8 @@ function render(){
   card.querySelector(".coin-bar i").style.width=pct+"%";
   var left=Math.max(0,g.coins-b),week=weekEarned();
   card.querySelector(".coin-goal").innerHTML=(left>0
-    ?"목표 <b>"+fmt(g.coins)+"개</b>까지 <b>"+fmt(left)+"개</b> 남았어요 ("+pct+"%) · 다 모으면 용돈 "+fmt(g.won)+"원!"
-    :"🎉 목표 <b>"+fmt(g.coins)+"개</b> 달성! 부모님께 용돈 "+fmt(g.won)+"원 받으러 가요!")
+    ?"목표 <b>"+fmt(g.coins)+"개</b>까지 <b>"+fmt(left)+"개</b> 남았어요 ("+pct+"%)"+(g.reward?" · 다 모으면 보상: "+esc(g.reward):"")
+    :"🎉 목표 <b>"+fmt(g.coins)+"개</b> 달성!"+(g.reward?" 보상 받으러 가요: "+esc(g.reward):""))
     +"<br>이번 주 "+fmt(week)+"개 모았어요"+(week>=WEEK_GOAL?" · 🏅 주간 목표 달성!":" (주간 목표 "+fmt(WEEK_GOAL)+"개)");
 }
 var syncTimer=null;
@@ -653,19 +654,19 @@ function openSettings(){
   var g=goal();
   var m=document.createElement("div");m.className="coin-modal";
   m.innerHTML='<div class="coin-box"><h3>🪙 깡코인 부모 설정</h3>'
-    +'<p style="margin:0;color:#6b7889;font-weight:600;font-size:14px">목표를 정해두면 아이가 진행바를 보면서 모아요. 실제 용돈은 부모님과 약속해서 주는 거예요.</p>'
+    +'<p style="margin:0;color:#6b7889;font-weight:600;font-size:14px">목표를 정해두면 아이가 진행바를 보면서 모아요. 다 모으면 약속한 보상을 주세요.</p>'
     +'<label>목표 코인 (개)<input type="number" id="coinGoalCoins" min="10" step="10" value="'+g.coins+'"></label>'
-    +'<label>다 모으면 용돈 (원)<input type="number" id="coinGoalWon" min="0" step="100" value="'+g.won+'"></label>'
+    +'<label>다 모으면 보상 (예: 아이스크림)<input type="text" id="coinGoalReward" maxlength="30" value="'+esc(g.reward)+'"></label>'
     +'<button type="button" class="coin-save" id="coinSave">저장하기</button>'
-    +(bal()>=g.coins?'<button type="button" class="coin-exchange" id="coinExchange">용돈 줬어요 · 코인 '+fmt(g.coins)+'개 차감</button>':"")
+    +(bal()>=g.coins?'<button type="button" class="coin-exchange" id="coinExchange">보상 줬어요 · 코인 '+fmt(g.coins)+'개 차감</button>':"")
     +'<button type="button" class="coin-cancel" id="coinCancel">닫기</button></div>';
   document.body.appendChild(m);
   m.querySelector("#coinCancel").onclick=function(){m.remove();};
   m.addEventListener("click",function(e){if(e.target===m)m.remove();});
   m.querySelector("#coinSave").onclick=function(){
     var c=Math.max(10,parseInt(m.querySelector("#coinGoalCoins").value,10)||1000);
-    var w=Math.max(0,parseInt(m.querySelector("#coinGoalWon").value,10)||0);
-    storeSet("kk-coin-goal",c+":"+w);render();m.remove();toast("🪙 목표를 정했어요!");
+    var rw=m.querySelector("#coinGoalReward").value.trim();
+    storeSet("kk-coin-goal",c+":"+encodeURIComponent(rw));render();m.remove();toast("🪙 목표를 정했어요!");
   };
   var ex=m.querySelector("#coinExchange");
   if(ex)ex.onclick=function(){
