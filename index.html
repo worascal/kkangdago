@@ -281,7 +281,10 @@ nav[aria-label="추천 과목"]{grid-template-columns:1fr 1fr;gap:10px}
 </style>
 
 <!-- kk-portal-daily-stamp-compact (시안, 미배포): 모바일 오늘의 도전·출석 도장 높이를 수학·영어 카드(148px)와 동일하게.
-     크림 고정 + 모바일 2열 B안(수학·영어 상단) 기준. 포털 index.html </head> 앞에 삽입.
+     크림 고정 + 모바일 2열 B안(수학·영어 상단) 기준. 포털 index.html <style>/* kk-hero-pc-shrink */
+@media(min-width:641px){.hero{min-height:220px;padding:4% 4.5%}.hero b{font-size:clamp(48px,6vw,76px)}.hero img{width:38%;height:88%;top:6%}}
+</style>
+</head> 앞에 삽입.
      출석 한 달 보기를 펼치면 그때만 카드가 늘어나 달력이 잘리지 않음. -->
 <style>
 @media(max-width:760px){
