@@ -137,6 +137,10 @@ header a,.badge{white-space:nowrap}
 </div>
 <!-- 오늘의 도전 + 출석 도장 (2026-12-27) -->
 <style>
+.daily-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 22px;align-items:stretch}
+@media(max-width:640px){.daily-grid{grid-template-columns:1fr;gap:12px}}
+.daily-grid .daily-card{margin:0}
+.daily-grid .stamp-card{margin:0}
 .daily-card{background:linear-gradient(140deg,#123a9e,#0a1e5e);color:#fff;border-radius:26px;padding:20px 20px 18px;margin:4px 0 14px;box-shadow:0 6px 16px #37220322}
 .daily-top{display:flex;align-items:center;gap:10px}
 .daily-badge{background:#ffd244;color:#091d51;border-radius:40px;padding:4px 13px;font-size:15px;font-family:Jua,'Pretendard Variable',sans-serif}
@@ -160,6 +164,19 @@ header a,.badge{white-space:nowrap}
 .stamp-dot.full{background:#ffd244;color:#8a5a00}
 .stamp-dot.today{box-shadow:0 0 0 3px #1249dc inset}
 .stamp-note{margin-top:10px;font-size:13px;color:#6b7889;font-weight:600}
+.stamp-toggle{display:block;margin:8px auto 0;background:none;border:0;color:#1249dc;font-weight:800;font-size:14px;cursor:pointer;padding:4px 10px}
+.stamp-monthwrap{display:none;margin-top:8px;border-top:1px solid #eef0f4;padding-top:8px}
+.stamp-monthwrap.open{display:block}
+.stamp-monthlabel{font-size:13px;font-weight:800;color:#49586a;text-align:center;margin-bottom:4px}
+.stamp-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;max-width:300px;margin:0 auto}
+.stamp-dow{font-size:11px;font-weight:800;color:#8a97a8}
+.stamp-dow.sun{color:#e5484d}.stamp-dow.sat{color:#1249dc}
+.stamp-date{width:30px;height:30px;margin:0 auto;border-radius:50%;background:#eef0f4;color:#9aa7ba;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;position:relative}
+.stamp-date.half{background:linear-gradient(90deg,#ffd244 50%,#eef0f4 50%);color:#8a5a00}
+.stamp-date.full{background:#ffd244;color:#8a5a00}
+.stamp-date.today{box-shadow:0 0 0 2px #1249dc inset;color:#1249dc}
+.stamp-date.future{opacity:.4;background:transparent}
+.stamp-date .star{position:absolute;top:-5px;right:-3px;font-size:11px;color:#f59e0b}
 .daily-modal{position:fixed;inset:0;background:#07164199;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
 .daily-box{background:#fff;color:#071641;border-radius:24px;width:min(480px,100%);max-height:92vh;overflow:auto;padding:22px 20px;box-shadow:0 18px 50px #0006}
 .daily-box h3{margin:0;font-family:Jua,'Pretendard Variable',sans-serif;font-size:28px}
@@ -184,6 +201,7 @@ header a,.badge{white-space:nowrap}
 .daily-score{font-family:Jua,'Pretendard Variable',sans-serif;font-size:52px;text-align:center;margin:14px 0 2px}
 @media(prefers-color-scheme:dark){.stamp-card{background:#1b2748;color:#fff9e7}.stamp-day{color:#c9d4ee}.stamp-note{color:#aebadd}.daily-box{background:#1b2748;color:#fff9e7}.daily-choices button{background:#243258;color:#fff9e7;border-color:#3a4a7d}.daily-input{background:#243258;color:#fff9e7;border-color:#3a4a7d}.daily-grades button{background:#243258;color:#fff9e7;border-color:#3a4a7d}}
 </style>
+<div class="daily-grid">
 <section class="daily-card" aria-label="오늘의 도전">
   <div class="daily-top"><span class="daily-badge">오늘의 도전</span><span class="daily-date" id="dailyDate"></span></div>
   <h3>오늘의 문제 <b>10개</b></h3>
@@ -196,8 +214,11 @@ header a,.badge{white-space:nowrap}
 <section class="stamp-card" aria-label="출석 도장">
   <div class="stamp-top"><h3>출석 도장</h3><span class="stamp-streak" id="stampStreak">연속 출석 0일</span></div>
   <div class="stamp-week" id="stampWeek"></div>
+  <button type="button" class="stamp-toggle" id="stampToggle">한 달 보기 ▾</button>
+  <div class="stamp-monthwrap" id="stampMonthWrap"><div class="stamp-monthlabel" id="stampMonthLabel"></div><div class="stamp-cal" id="stampCal"></div></div>
   <p class="stamp-note">방문하면 반쪽 도장, 오늘의 도전까지 마치면 도장이 완성돼요.</p>
 </section>
+</div>
 <script>
 (function(){
 "use strict";
@@ -324,6 +345,24 @@ function render(){
     var mark=s>=2?"★":(s===1?"★":(ds===TODAY?"?":"·"));
     return '<div><div class="stamp-dot '+cls+'">'+mark+'</div><div class="stamp-day">'+days[i]+'</div></div>';
   }).join("");
+  document.getElementById("stampMonthLabel").textContent=(+p[1])+"월 출석";
+  var y=+p[0],mo=+p[1];
+  var firstDow=new Date(Date.UTC(y,mo-1,1)).getUTCDay();
+  var lastDay=new Date(Date.UTC(y,mo,0)).getUTCDate();
+  var cells=["일","월","화","수","목","금","토"].map(function(d,i){
+    return '<div class="stamp-dow'+(i===0?" sun":(i===6?" sat":""))+'">'+d+'</div>';
+  });
+  for(var b=0;b<firstDow;b++)cells.push("<div></div>");
+  for(var dnum=1;dnum<=lastDay;dnum++){
+    var ds2=y+"-"+pad(mo)+"-"+pad(dnum);
+    var s2=state.week[ds2]||0;
+    var cls2=s2>=2?"full":(s2===1?"half":"");
+    if(ds2===TODAY)cls2+=" today";
+    if(ds2>TODAY)cls2+=" future";
+    var star=s2>=2?'<span class="star">★</span>':"";
+    cells.push('<div class="stamp-date '+cls2+'">'+dnum+star+'</div>');
+  }
+  document.getElementById("stampCal").innerHTML=cells.join("");
 }
 function computeStreak(doneSet){
   var n=0,ds=doneSet[TODAY]?TODAY:addDays(TODAY,-1);
@@ -475,6 +514,11 @@ function startQuiz(){
   }
   showQ();
 }
+document.getElementById("stampToggle").addEventListener("click",function(){
+  var w=document.getElementById("stampMonthWrap");
+  var open=w.classList.toggle("open");
+  this.textContent=open?"한 달 접기 ▴":"한 달 보기 ▾";
+});
 document.getElementById("dailyGo").addEventListener("click",function(){
   if(!nickname()||!grade())askIdentity(startQuiz);
   else startQuiz();
