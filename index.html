@@ -179,8 +179,8 @@ header a,.badge{white-space:nowrap}
 .stamp-date.today{box-shadow:0 0 0 2px #1249dc inset;color:#1249dc}
 .stamp-date.future{opacity:.4;background:transparent}
 .stamp-date .star{position:absolute;top:-5px;right:-3px;font-size:11px;color:#f59e0b}
-.daily-modal{position:fixed;inset:0;background:#07164199;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
-.daily-box{background:#fff;color:#071641;border-radius:24px;width:min(480px,100%);max-height:92vh;overflow:auto;padding:22px 20px;box-shadow:0 18px 50px #0006}
+.daily-modal{overscroll-behavior:contain;position:fixed;inset:0;background:#07164199;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.daily-box{overscroll-behavior:contain;background:#fff;color:#071641;border-radius:24px;width:min(480px,100%);max-height:92vh;overflow:auto;padding:22px 20px;box-shadow:0 18px 50px #0006}
 .daily-box h3{margin:0;font-family:Jua,'Pretendard Variable',sans-serif;font-size:28px}
 .daily-prog{height:10px;background:#eef0f4;border-radius:20px;margin:14px 0 6px;overflow:hidden}
 .daily-prog i{display:block;height:100%;background:#1249dc;border-radius:20px;transition:width .3s}
@@ -425,6 +425,10 @@ function markVisit(){
   }
   else refresh();
 }
+/* ---------- scroll lock ---------- */
+var scrollLockCount=0,scrollLockPrev="";
+function lockScroll(){if(scrollLockCount===0){scrollLockPrev=document.body.style.overflow;document.body.style.overflow="hidden";}scrollLockCount++;}
+function unlockScroll(){scrollLockCount=Math.max(0,scrollLockCount-1);if(scrollLockCount===0)document.body.style.overflow=scrollLockPrev;}
 /* ---------- nickname / grade modal ---------- */
 function askIdentity(onDone){
   var sel=grade()||3;
@@ -437,14 +441,14 @@ function askIdentity(onDone){
     '<div class="daily-err" id="dailyErr"></div>'+
     '<button type="button" class="daily-next" id="dailyStart">시작하기</button>'+
     '<button type="button" class="daily-close" id="dailyLater">나중에</button></div>';
-  document.body.appendChild(wrap);
+  document.body.appendChild(wrap);lockScroll();
   var btns=wrap.querySelectorAll("#dailyGrades button");
   function paint(){btns.forEach(function(b){b.classList.toggle("sel",+b.getAttribute("data-g")===sel);});}
   btns.forEach(function(b){b.onclick=function(){sel=+b.getAttribute("data-g");paint();};});
   paint();
   wrap.querySelector("#dailyLater").onclick=function(){
     if(!grade())storeSet("kk-grade",String(sel));
-    wrap.remove();onDone();
+    wrap.remove();unlockScroll();onDone();
   };
   wrap.querySelector("#dailyStart").onclick=function(){
     var name=wrap.querySelector("#dailyNick").value.trim();
@@ -456,7 +460,7 @@ function askIdentity(onDone){
         body:JSON.stringify({device_id:deviceId(),nickname:name,grade:sel,updated_at:new Date().toISOString()})})
         .then(function(){
           storeSet("kk-nickname",name);storeSet("kk-grade",String(sel));
-          wrap.remove();markVisit();onDone();
+          wrap.remove();unlockScroll();markVisit();onDone();
         });
     }).catch(function(){err.textContent="잠시 후 다시 시도해주세요.";});
   };
@@ -468,9 +472,9 @@ function startQuiz(){
   var idx=0,score=0,correct=0,timer=null,deadline=0;
   var wrap=document.createElement("div");wrap.className="daily-modal";
   wrap.innerHTML='<div class="daily-box" id="dailyQuizBox"></div>';
-  document.body.appendChild(wrap);
+  document.body.appendChild(wrap);lockScroll();
   var box=wrap.querySelector("#dailyQuizBox");
-  function close(){if(timer)clearInterval(timer);wrap.remove();}
+  function close(){if(timer)clearInterval(timer);wrap.remove();unlockScroll();}
   function showQ(){
     var q=qs[idx];
     box.innerHTML='<div class="daily-meta"><span>'+(idx+1)+' / 10 · '+esc(q.label)+'</span><span id="dailyTime">20초</span></div>'+
@@ -559,7 +563,7 @@ markVisit();
 .head-nick{background:none;border:0;font:800 15px 'Pretendard Variable',sans-serif;color:inherit;cursor:pointer;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis;padding:4px 2px}
 .coin-head-chip{display:inline-flex;align-items:center;gap:4px;background:#fff3cf;color:#8a5a00;border:2px solid #f0cf6b;border-radius:40px;padding:5px 13px;font:800 16px 'Pretendard Variable',sans-serif;cursor:pointer;white-space:nowrap}
 .coin-head-chip:active{transform:scale(.96)}
-.coin-detail-modal{position:fixed;inset:0;background:#07164199;z-index:94;display:flex;align-items:center;justify-content:center;padding:16px}
+.coin-detail-modal{overscroll-behavior:contain;position:fixed;inset:0;background:#07164199;z-index:94;display:flex;align-items:center;justify-content:center;padding:16px}
 .coin-detail-modal[hidden]{display:none}
 .coin-detail-box{width:min(460px,100%)}
 .coin-detail-box .coin-card{margin:0}
@@ -567,7 +571,7 @@ markVisit();
 @media(max-width:760px){.coin-head-chip{font-size:14px;padding:4px 10px}header .badge{display:none}}
 @media(max-width:410px){.coin-head-chip{font-size:13px;padding:3px 8px}.head-nick{font-size:13px;max-width:72px}}
 @media(prefers-color-scheme:dark){.coin-head-chip{background:#3a2f10;color:#ffd244;border-color:#8a6d1f}.coin-detail-close{background:#1b2748;color:#c9d4ee}}
-.coin-modal{position:fixed;inset:0;background:#07164199;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px}
+.coin-modal{overscroll-behavior:contain;position:fixed;inset:0;background:#07164199;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px}
 .coin-box{background:#fff;color:#071641;border-radius:24px;width:min(420px,100%);padding:22px 20px;box-shadow:0 18px 50px #0006}
 .coin-box h3{margin:0 0 6px;font-family:Jua,'Pretendard Variable',sans-serif;font-size:26px}
 .coin-box label{display:block;font-weight:800;font-size:14px;margin-top:14px;color:#49586a}
@@ -660,6 +664,9 @@ window.kkCoinDailyBonus=function(correct){
   storeSet("kk-coin-daily",TODAY);
   return earn((correct||0)+20);
 };
+var coinLockPrev="";
+function coinLock(){coinLockPrev=document.body.style.overflow;document.body.style.overflow="hidden";}
+function coinUnlock(){document.body.style.overflow=coinLockPrev;}
 function openSettings(){
   var g=goal();
   var m=document.createElement("div");m.className="coin-modal";
@@ -670,18 +677,18 @@ function openSettings(){
     +'<button type="button" class="coin-save" id="coinSave">저장하기</button>'
     +(bal()>=g.coins?'<button type="button" class="coin-exchange" id="coinExchange">보상 줬어요 · 코인 '+fmt(g.coins)+'개 차감</button>':"")
     +'<button type="button" class="coin-cancel" id="coinCancel">닫기</button></div>';
-  document.body.appendChild(m);
-  m.querySelector("#coinCancel").onclick=function(){m.remove();};
-  m.addEventListener("click",function(e){if(e.target===m)m.remove();});
+  document.body.appendChild(m);coinLock();
+  m.querySelector("#coinCancel").onclick=function(){m.remove();coinUnlock();};
+  m.addEventListener("click",function(e){if(e.target===m)m.remove();coinUnlock();});
   m.querySelector("#coinSave").onclick=function(){
     var c=Math.max(10,parseInt(m.querySelector("#coinGoalCoins").value,10)||1000);
     var rw=m.querySelector("#coinGoalReward").value.trim();
-    storeSet("kk-coin-goal",c+":"+encodeURIComponent(rw));render();m.remove();toast("🪙 목표를 정했어요!");
+    storeSet("kk-coin-goal",c+":"+encodeURIComponent(rw));render();m.remove();coinUnlock();toast("🪙 목표를 정했어요!");
   };
   var ex=m.querySelector("#coinExchange");
   if(ex)ex.onclick=function(){
     storeSet("kk-coin-bal",String(Math.max(0,bal()-goal().coins)));
-    render();sync();m.remove();toast("🪙 교환 완료! 또 모아봐요");
+    render();sync();m.remove();coinUnlock();toast("🪙 교환 완료! 또 모아봐요");
   };
 }
 function init(){
@@ -691,10 +698,10 @@ function init(){
   if(hn)hn.addEventListener("click",function(){if(!nickname()){var go=document.getElementById("dailyGo");if(go)go.click();}});
   var chip=document.getElementById("coinChip"),detail=document.getElementById("coinDetail");
   if(chip&&detail){
-    chip.addEventListener("click",function(){render();detail.hidden=false;});
-    detail.addEventListener("click",function(e){if(e.target===detail)detail.hidden=true;});
+    chip.addEventListener("click",function(){render();detail.hidden=false;coinLock();});
+    detail.addEventListener("click",function(e){if(e.target===detail){detail.hidden=true;coinUnlock();}});
     var dc=document.getElementById("coinDetailClose");
-    if(dc)dc.addEventListener("click",function(){detail.hidden=true;});
+    if(dc)dc.addEventListener("click",function(){detail.hidden=true;coinUnlock();});
   }
   render();
   if(nickname()){
