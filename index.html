@@ -227,7 +227,7 @@ header a,.badge{white-space:nowrap}
   <button type="button" class="coin-set" id="coinSettings">부모 설정</button></div>
   <div class="coin-bar"><i style="width:0%"></i></div>
   <div class="coin-goal"></div>
-  <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 목표를 채우면 약속한 보상을 받아요.</p>
+  <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 고학년일수록 조금씩 더 쌓여요(3~4학년 1.3배, 5~6학년 1.6배). 목표를 채우면 약속한 보상을 받아요.</p>
 </section>
 <button type="button" class="coin-detail-close" id="coinDetailClose">닫기</button>
 </div>
@@ -632,10 +632,17 @@ function sync(){
       body:JSON.stringify(rows)}).catch(function(){});
   },800);
 }
+function coinGrade(){var g=parseInt(storeGet("kk-grade"),10);return (g>=1&&g<=7)?g:0;}
+function coinMult(){var g=coinGrade();return g>=5?1.6:(g>=3?1.3:1);}
+function coinCap(){var g=coinGrade();return g>=5?320:(g>=3?260:DAY_CAP);}
 function earn(n){
   n=Math.floor(n);if(n<=0)return 0;
-  var room=DAY_CAP-todayEarned();if(room<=0)return 0;
-  n=Math.min(n,room);
+  var raw=n*coinMult()+(parseFloat(storeGet("kk-coin-frac"))||0);
+  var whole=Math.floor(raw);
+  storeSet("kk-coin-frac",String(raw-whole));
+  if(whole<=0)return 0;
+  var room=coinCap()-todayEarned();if(room<=0)return 0;
+  n=Math.min(whole,room);
   var h=hist();h[TODAY]=(h[TODAY]||0)+n;saveHist(h);
   storeSet("kk-coin-bal",String(bal()+n));
   render();sync();toast("🪙 +"+n+" 깡코인!");
