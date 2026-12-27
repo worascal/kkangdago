@@ -232,7 +232,7 @@ header a,.badge{white-space:nowrap}
      "name": "랭킹은 어떻게 매기나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "한 판은 10문제, 정답은 10점씩 100점 만점이에요. 틀려도 계속 이어지고, 순위는 자기 학년 단원에서만 집계돼요. 다른 학년 단원은 연습·도전으로 풀 수 있지만 순위에는 반영되지 않습니다."
+      "text": "한 판은 10문제, 기본 100점에 속도 보너스(최대 900점)와 연속 보너스가 붙어요. 틀려도 계속 이어지고, 순위는 자기 학년 단원에서만 집계돼요. 다른 학년 단원은 연습·도전으로 풀 수 있지만 순위에는 반영되지 않습니다."
      }
     },
     {
@@ -470,7 +470,7 @@ function upsertRow(unit,score,streak){
 /* ---------- local attendance ---------- */
 function localDone(){try{return JSON.parse(localGet("kk-daily-done")||"[]");}catch(e){return [];}}
 function markLocalDone(){var a=localDone();if(a.indexOf(TODAY)<0){a.push(TODAY);localSet("kk-daily-done",JSON.stringify(a.slice(-120)));}}
-function localBest(){var v=parseInt(localGet("kk-daily-best100-"+TODAY),10)||0;return v>100?0:v;}
+function localBest(){return parseInt(localGet("kk-daily-best-"+TODAY),10)||0;}
 /* ---------- seeded rng ---------- */
 function hashSeed(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function rng(seed){var a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
@@ -576,15 +576,15 @@ function refresh(){
     jobs.push(sbJson("scores?select=level,unit,score&subject=eq.daily&device_id=eq."+encodeURIComponent(deviceId())+"&level=gte."+addDays(TODAY,-90)+"&level=lte."+TODAY).then(function(rows){
       rows.forEach(function(row){
         if(row.unit===UNIT_Q){doneSet[row.level]=1;week[row.level]=2;
-          if(row.level===TODAY&&row.score<=100)state.myBest=Math.max(state.myBest,row.score);}
+          if(row.level===TODAY)state.myBest=Math.max(state.myBest,row.score);}
         else if(row.unit===UNIT_V){week[row.level]=Math.max(week[row.level]||0,1);}
       });
       state.week=week;state.done=!!doneSet[TODAY];state.streak=computeStreak(doneSet);
     }));
   }
   if(g){
-    var base="subject=eq.daily&level=eq."+TODAY+"&unit=eq."+encodeURIComponent(UNIT_Q)+"&player_grade=eq."+g+"&score=lte.100&updated_at=gte.2026-12-27";
-    jobs.push(sbJson("scores?select=nickname,score&"+base+"&score=lte.100&updated_at=gte.2026-12-27&order=score.desc,streak.desc,updated_at.asc&limit=1").then(function(rows){
+    var base="subject=eq.daily&level=eq."+TODAY+"&unit=eq."+encodeURIComponent(UNIT_Q)+"&player_grade=eq."+g+"";
+    jobs.push(sbJson("scores?select=nickname,score&"+base+"&order=score.desc,streak.desc,updated_at.asc&limit=1").then(function(rows){
       state.top=rows[0]||null;
     }));
     if(state.myBest){
@@ -683,13 +683,13 @@ function startQuiz(){
   function answer(picked){
     if(timer)clearInterval(timer);
     var q=qs[idx];var ok=picked===q.answer;
-    if(ok){correct++;var ratio=Math.max(0,(deadline-Date.now())/20000);score+=10;}
+    var gained=0;if(ok){correct++;var ratio=Math.max(0,Math.min(1,(deadline-Date.now())/20000));gained=100+Math.round(900*ratio*ratio);score+=gained;}/*kk-bigscore*/
     box.querySelectorAll(".daily-choices button").forEach(function(b){
       var c=q.choices[+b.getAttribute("data-i")];b.disabled=true;
       if(c===q.answer)b.classList.add("ok");else if(c===picked)b.classList.add("no");
     });
     var feed=document.getElementById("dailyFeed");
-    feed.innerHTML=ok?"정답! 🎉":(picked===null?"시간 초과! 정답은 "+esc(q.answer):"L을 가져가~~ 줴줴이야~ 정답은 "+esc(q.answer));
+    feed.innerHTML=ok?("정답! 🎉 +"+gained+"점 · 지금 "+score+"점"):(picked===null?"시간 초과! 정답은 "+esc(q.answer):"L을 가져가~~ 줴줴이야~ 정답은 "+esc(q.answer));
     var quit=document.getElementById("dailyQuit");
     var next=document.createElement("button");next.type="button";next.className="daily-next";
     next.textContent=idx===9?"결과 보기":"다음 문제 →";
@@ -699,11 +699,11 @@ function startQuiz(){
   function finish(){
     markLocalDone();
     var coinEarned=window.kkCoinDailyBonus?window.kkCoinDailyBonus(correct):0;
-    if(score>localBest())localSet("kk-daily-best100-"+TODAY,String(score));
+    if(score>localBest())localSet("kk-daily-best-"+TODAY,String(score));
     state.myBest=Math.max(state.myBest,score);state.done=true;
     var perfect=correct===10;
     box.innerHTML='<h3 style="text-align:center">오늘의 도전 완료!</h3>'+
-      '<div class="daily-score">'+score+'점 <small style="font-size:22px">/ 100점</small></div>'+
+      '<div class="daily-score">'+score+'점</div>'+
       '<div class="daily-qsub">10문제 중 '+correct+'문제 정답'+(perfect?" · 줴줴이야~ 🏆":"")+'</div>'+
       '<div class="daily-feed">출석 도장이 완성됐어요 ★'+(coinEarned?' · 🪙 깡코인 +'+coinEarned+'개':'')+'</div>'+
       '<button type="button" class="daily-next" id="dailyDoneBtn">확인</button>';
@@ -711,7 +711,7 @@ function startQuiz(){
     if(nickname()&&grade()){
       sbJson("scores?select=score&subject=eq.daily&level=eq."+TODAY+"&unit=eq."+encodeURIComponent(UNIT_Q)+"&device_id=eq."+encodeURIComponent(deviceId()))
         .then(function(rows){
-          var prev=(rows[0]&&rows[0].score<=100)?rows[0].score:0;
+          var prev=rows[0]?rows[0].score:0;
           if(score>=prev)return upsertRow(UNIT_Q,score,correct);
         }).then(refresh);
     }else refresh();
@@ -910,7 +910,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <a class="hero" href="https://math.kkangdago.com/">
 <img src="assets/home/subject-0.webp" alt="">
 <b>수학</b>
-<span>연산 10문제 한 판, 100점 만점에 도전!</span>
+<span>연산 10문제 한 판, 속도·연속 보너스 도전!</span>
 <span class="go">도전하기 →</span>
 </a>
 <a class="hero" href="https://eng.kkangdago.com/">
@@ -935,7 +935,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <p>초등학생 자녀를 둔 부모가 만든 무료 학습 놀이터예요. 회원가입 없이 원하는 과목부터 시작해 보세요.</p>
 <p>공부는 거창하게 마음먹을 때보다, 일단 가볍게 한 판 시작해서 매일 조금씩 이어갈 때 습관이 돼요. 짧게, 꾸준히, 재미있게 반복하는 것이 깡다고의 목표예요.</p>
 <details><summary>과목별 학습 안내</summary>
-<p><a href="https://math.kkangdago.com/">수학</a> 초등학교 1학년 1학기부터 6학년 2학기까지, 학기별 교과 과정에 맞춘 무료 연산 게임. 시간제한과 10문제 100점 만점 도전으로 재미있게 연습해요.</p>
+<p><a href="https://math.kkangdago.com/">수학</a> 초등학교 1학년 1학기부터 6학년 2학기까지, 학기별 교과 과정에 맞춘 무료 연산 게임. 시간제한과 10문제 한 판 속도·연속 보너스 도전으로 재미있게 연습해요.</p>
 <p><a href="https://eng.kkangdago.com/">영어</a> 알파벳부터 기초 문법까지, 초등학교 학기별 교과 어휘에 맞춘 무료 영어 게임. 단어 뜻 맞히기와 빈칸 채우기로 재미있게 연습해요.</p>
 <p><a href="https://kor.kkangdago.com/">국어</a> 맞춤법, 속담·사자성어, 어휘력까지. 초등학교 학기별 국어 교과에 맞춘 무료 퀴즈 게임으로 우리말 실력을 키워요.</p>
 <p><a href="https://hanja.kkangdago.com/">한자</a> 8급부터 5급까지 급수별 한자 퀴즈. 훈음 맞히기로 한자 자격증 준비와 어휘력을 함께 잡아요.</p>
@@ -962,7 +962,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   <h3>몇 학년용인가요?</h3>
   <p>초등학교 1~6학년을 중심으로 학기별 단원에 맞춰 만들었어요. 한자는 8급부터 4급까지 급수별로, 시계 읽기는 저학년 눈높이로 구성되어 있습니다.</p>
   <h3>랭킹은 어떻게 매기나요?</h3>
-  <p>한 판은 10문제, 정답은 10점씩 100점 만점이에요. 틀려도 계속 이어지고, 순위는 자기 학년 단원에서만 집계돼요. 다른 학년 단원은 연습·도전으로 풀 수 있지만 순위에는 반영되지 않습니다.</p>
+  <p>한 판은 10문제, 기본 100점에 속도 보너스(최대 900점)와 연속 보너스가 붙어요. 틀려도 계속 이어지고, 순위는 자기 학년 단원에서만 집계돼요. 다른 학년 단원은 연습·도전으로 풀 수 있지만 순위에는 반영되지 않습니다.</p>
   <h3>어떤 기기에서 할 수 있나요?</h3>
   <p>설치 없이 모바일·태블릿·PC 브라우저에서 바로 플레이할 수 있어요.</p>
   <h3>개인정보는 어떻게 처리하나요?</h3>
@@ -978,6 +978,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </style>
 <style>
 </style>
-<!-- kk-score100 2026-12-27: 10문제 한 판 100점 만점 -->
+<!-- kk-bigscore 2026-12-27: 10문제 한 판, 속도+연속 보너스 큰 점수 -->
 </body>
 </html>
