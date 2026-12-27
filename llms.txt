@@ -10,7 +10,7 @@
 - [코딩](https://coding.kkangdago.com/): 순서·패턴·반복·조건·변수 기초 코딩 퀴즈
 - [과학](https://science.kkangdago.com/): 초등 학기별 과학 단원 복습 퀴즈
 - [한국사](https://history.kkangdago.com/): 위인·문화재·연표·역사 사건 퀴즈
-- [타자](https://typing.kkangdago.com/): 한글 낱말·문장·속담 타자 연습
+- [끝말잇기](https://typing.kkangdago.com/): 컴퓨터와 번갈아 단어를 잇는 학년별 끝말잇기 대결
 - [시계](https://clock.kkangdago.com/): 아날로그 시계 읽기·시간 계산·달력 퀴즈
 
 ## 특징
