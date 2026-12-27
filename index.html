@@ -10,7 +10,11 @@
 </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#fffaf1" />
+<script>/* kk-time-theme 2026-12-27: 07~19시 라이트, 그 외 다크 (기기 다크모드 무관, 로컬 시각 기준) */
+(function(){var L='#fffaf1',D='#101932';function apply(){var h=new Date().getHours(),t=(h>=7&&h<19)?'light':'dark',d=document.documentElement;if(d.getAttribute('data-kk-theme')!==t)d.setAttribute('data-kk-theme',t);d.style.colorScheme=t;d.style.backgroundColor=(t==='dark'?D:L);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',t);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',t==='dark'?D:L);}apply();setInterval(apply,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)apply();});})();
+</script>
 <title>초등퀴즈·초등 학습 게임 | 수학·영어·국어 무료 퀴즈 – 깡다고</title>
 <meta name="description" content="초등 1~6학년을 위한 초등퀴즈 놀이터예요. 수학·영어·국어·한자·코딩·과학·한국사·타자·시계 게임을 회원가입 없이 무료로 풀고 랭킹에 도전하세요." />
 <link rel="canonical" href="https://www.kkangdago.com/" />
@@ -85,12 +89,11 @@ nav{grid-template-columns:1fr;gap:12px}
 #about{font-size:15px;margin-top:32px}
 }
 @media(max-width:350px){.badge{display:none}.hero img{width:39%}}
-@media(prefers-color-scheme:dark){
-body{background:#101932;color:#fff9e7}
-.intro p,#about,footer{color:#dae1ef}
-nav a{color:#071641}
-em,strong,summary,#about a{color:#92caff}
-}
+/* kk-time-theme: 기존 기기 다크 규칙을 시간 기준 밤 테마로 변환 */
+html[data-kk-theme="dark"] body{background:#101932;color:#fff9e7}
+html[data-kk-theme="dark"] .intro p,html[data-kk-theme="dark"] #about,html[data-kk-theme="dark"] footer{color:#dae1ef}
+html[data-kk-theme="dark"] nav a{color:#071641}
+html[data-kk-theme="dark"] em,html[data-kk-theme="dark"] strong,html[data-kk-theme="dark"] summary,html[data-kk-theme="dark"] #about a{color:#92caff}
 h1,h2,nav,header{letter-spacing:-.045em}
 .hero b,.intro h2,h1,.more{-webkit-text-stroke:.035em}
 .hero span{letter-spacing:-.05em}
@@ -115,7 +118,7 @@ h1,h2,nav,header{letter-spacing:-.045em}
 .identity b svg{display:block;width:2.86em;margin:.025em auto 0}
 header a,.badge{white-space:nowrap}
 @media(max-width:410px){.identity{font-size:24px}header a{font-size:13px}.badge{font-size:12px;padding:5px 6px}}
-@media(prefers-color-scheme:dark){.identity>svg{color:#80adff}}
+html[data-kk-theme="dark"] .identity>svg{color:#80adff}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2869718539906266" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"깡다고","url":"https://www.kkangdago.com/","description":"초등 1~6학년을 위한 초등퀴즈 놀이터예요. 수학·영어·국어·한자·코딩·과학·한국사·타자·시계 게임을 회원가입 없이 무료로 풀고 랭킹에 도전하세요.","inLanguage":"ko-KR"}</script>
@@ -201,7 +204,13 @@ header a,.badge{white-space:nowrap}
 .daily-grades button.sel{border-color:#1249dc;background:#e8f1ff;color:#1249dc}
 .daily-err{color:#e5484d;font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
 .daily-score{font-family:Jua,'Pretendard Variable',sans-serif;font-size:52px;text-align:center;margin:14px 0 2px}
-@media(prefers-color-scheme:dark){.stamp-card{background:#1b2748;color:#fff9e7}.stamp-day{color:#c9d4ee}.stamp-note{color:#aebadd}.daily-box{background:#1b2748;color:#fff9e7}.daily-choices button{background:#243258;color:#fff9e7;border-color:#3a4a7d}.daily-input{background:#243258;color:#fff9e7;border-color:#3a4a7d}.daily-grades button{background:#243258;color:#fff9e7;border-color:#3a4a7d}}
+html[data-kk-theme="dark"] .stamp-card{background:#1b2748;color:#fff9e7}
+html[data-kk-theme="dark"] .stamp-day{color:#c9d4ee}
+html[data-kk-theme="dark"] .stamp-note{color:#aebadd}
+html[data-kk-theme="dark"] .daily-box{background:#1b2748;color:#fff9e7}
+html[data-kk-theme="dark"] .daily-choices button{background:#243258;color:#fff9e7;border-color:#3a4a7d}
+html[data-kk-theme="dark"] .daily-input{background:#243258;color:#fff9e7;border-color:#3a4a7d}
+html[data-kk-theme="dark"] .daily-grades button{background:#243258;color:#fff9e7;border-color:#3a4a7d}
 </style>
 <div class="daily-grid">
 <section class="daily-card" aria-label="오늘의 도전">
@@ -433,14 +442,14 @@ function unlockScroll(){scrollLockCount=Math.max(0,scrollLockCount-1);if(scrollL
 function askIdentity(onDone){
   var sel=grade()||3;
   var wrap=document.createElement("div");wrap.className="daily-modal";
-  wrap.innerHTML='<div class="daily-box"><h3>닉네임을 정해주세요</h3>'+
+  wrap.innerHTML='<div class="daily-box"><h3>'+(nickname()?"닉네임 바꾸기":"닉네임을 정해주세요")+'</h3>'+
     '<input class="daily-input" id="dailyNick" maxlength="12" value="'+esc(nickname())+'" autocomplete="off">'+
     '<div style="margin-top:14px;font-weight:800">내 학년</div><div class="daily-grades" id="dailyGrades">'+
     [1,2,3,4,5,6].map(function(x){return '<button type="button" data-g="'+x+'">'+x+'학년</button>';}).join("")+
     '<button type="button" data-g="7">성인</button></div>'+
     '<div class="daily-err" id="dailyErr"></div>'+
-    '<button type="button" class="daily-next" id="dailyStart">시작하기</button>'+
-    '<button type="button" class="daily-close" id="dailyLater">나중에</button></div>';
+    '<button type="button" class="daily-next" id="dailyStart">'+(nickname()?"바꾸기":"시작하기")+'</button>'+
+    '<button type="button" class="daily-close" id="dailyLater">'+(nickname()?"닫기":"나중에")+'</button></div>';
   document.body.appendChild(wrap);lockScroll();
   var btns=wrap.querySelectorAll("#dailyGrades button");
   function paint(){btns.forEach(function(b){b.classList.toggle("sel",+b.getAttribute("data-g")===sel);});}
@@ -459,13 +468,15 @@ function askIdentity(onDone){
       return sb("profiles?on_conflict=device_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
         body:JSON.stringify({device_id:deviceId(),nickname:name,grade:sel,updated_at:new Date().toISOString()})})
         .then(function(){
-          storeSet("kk-nickname",name);storeSet("kk-grade",String(sel));
+          storeSet("kk-nickname",name);storeSet("kk-grade",String(sel));var hn2=document.getElementById("headNick");if(hn2){hn2.textContent=name+" 님";hn2.title="닉네임 바꾸기";hn2.setAttribute("aria-label",hn2.title);}
           wrap.remove();unlockScroll();markVisit();onDone();
         });
     }).catch(function(){err.textContent="잠시 후 다시 시도해주세요.";});
   };
 }
 /* ---------- quiz ---------- */
+/* kk-choice-reset 2026-12-27: 이전 선택 강조 잔류 방지 — 새 문제 렌더 시 hover 억제(마우스 이동 시 해제)+포커스 해제 */
+function kkChoiceReset(host){if(!host)return;host.classList.add("kk-no-hover");var ae=document.activeElement;if(ae&&ae!==document.body&&host.contains(ae)&&ae.blur)ae.blur();if(!host.__kkHoverGuard){host.__kkHoverGuard=true;host.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;host.classList.remove("kk-no-hover");});}}
 function startQuiz(){
   var g=grade()||3;
   var qs=buildQuestions(g);
@@ -483,6 +494,7 @@ function startQuiz(){
       '<div class="daily-choices">'+q.choices.map(function(c,i){return '<button type="button" data-i="'+i+'">'+esc(c)+'</button>';}).join("")+'</div>'+
       '<div class="daily-feed" id="dailyFeed"></div>'+
       '<button type="button" class="daily-close" id="dailyQuit">그만하기</button>';
+    kkChoiceReset(box);
     box.querySelector("#dailyQuit").onclick=close;
     deadline=Date.now()+20000;
     if(timer)clearInterval(timer);
@@ -492,7 +504,7 @@ function startQuiz(){
       if(left<=0){clearInterval(timer);answer(null);}
     },200);
     box.querySelectorAll(".daily-choices button").forEach(function(b){
-      b.onclick=function(){answer(q.choices[+b.getAttribute("data-i")]);};
+      b.onclick=function(){if(b.blur)b.blur();answer(q.choices[+b.getAttribute("data-i")]);};
     });
   }
   function answer(picked){
@@ -538,6 +550,8 @@ document.getElementById("stampToggle").addEventListener("click",function(){
   var open=w.classList.toggle("open");
   this.textContent=open?"한 달 접기 ▴":"한 달 보기 ▾";
 });
+/* kk-head-nick 2026-12-27: 헤더 닉네임 클릭에서 닉네임 모달 재사용 */
+window.kkAskIdentity=askIdentity;
 document.getElementById("dailyGo").addEventListener("click",function(){
   if(!nickname()||!grade())askIdentity(startQuiz);
   else startQuiz();
@@ -570,7 +584,8 @@ markVisit();
 .coin-detail-close{width:100%;margin-top:10px;background:#fff;color:#6b7889;border:0;border-radius:50px;padding:13px;font:800 16px 'Pretendard Variable',sans-serif;cursor:pointer}
 @media(max-width:760px){.coin-head-chip{font-size:14px;padding:4px 10px}header .badge{display:none}}
 @media(max-width:410px){.coin-head-chip{font-size:13px;padding:3px 8px}.head-nick{font-size:13px;max-width:72px}}
-@media(prefers-color-scheme:dark){.coin-head-chip{background:#3a2f10;color:#ffd244;border-color:#8a6d1f}.coin-detail-close{background:#1b2748;color:#c9d4ee}}
+html[data-kk-theme="dark"] .coin-head-chip{background:#3a2f10;color:#ffd244;border-color:#8a6d1f}
+html[data-kk-theme="dark"] .coin-detail-close{background:#1b2748;color:#c9d4ee}
 .coin-modal{overscroll-behavior:contain;position:fixed;inset:0;background:#07164199;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px}
 .coin-box{background:#fff;color:#071641;border-radius:24px;width:min(420px,100%);padding:22px 20px;box-shadow:0 18px 50px #0006}
 .coin-box h3{margin:0 0 6px;font-family:Jua,'Pretendard Variable',sans-serif;font-size:26px}
@@ -579,7 +594,12 @@ markVisit();
 .coin-box .coin-save{width:100%;margin-top:18px;background:#f5b301;color:#5c3d00;border:0;border-radius:50px;padding:14px;font:900 18px Jua,'Pretendard Variable',sans-serif;cursor:pointer}
 .coin-box .coin-exchange{width:100%;margin-top:10px;background:#1249dc;color:#fff;border:0;border-radius:50px;padding:14px;font:900 18px Jua,'Pretendard Variable',sans-serif;cursor:pointer}
 .coin-box .coin-cancel{width:100%;margin-top:6px;background:none;border:0;padding:10px;font-weight:800;color:#6b7889;cursor:pointer;font-size:15px}
-@media(prefers-color-scheme:dark){.coin-card{background:linear-gradient(140deg,#3a2f10,#4a3a12);color:#ffe9a8}.coin-bal{color:#ffd244}.coin-goal{color:#f0d48a}.coin-note{color:#c9ab5e}.coin-box{background:#1b2748;color:#fff9e7}.coin-box input{background:#243258;color:#fff9e7;border-color:#3a4a7d}}
+html[data-kk-theme="dark"] .coin-card{background:linear-gradient(140deg,#3a2f10,#4a3a12);color:#ffe9a8}
+html[data-kk-theme="dark"] .coin-bal{color:#ffd244}
+html[data-kk-theme="dark"] .coin-goal{color:#f0d48a}
+html[data-kk-theme="dark"] .coin-note{color:#c9ab5e}
+html[data-kk-theme="dark"] .coin-box{background:#1b2748;color:#fff9e7}
+html[data-kk-theme="dark"] .coin-box input{background:#243258;color:#fff9e7;border-color:#3a4a7d}
 </style>
 <script>
 (function(){
@@ -603,7 +623,7 @@ function saveHist(h){var keys=Object.keys(h).sort();while(keys.length>21){delete
 function todayEarned(){return hist()[TODAY]||0;}
 function weekEarned(){var h=hist(),p=TODAY.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])),dow=(d.getUTCDay()+6)%7,sum=0;
   for(var i=0;i<=dow;i++){var t=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]-i));sum+=h[dateStr(t)]||0;}return sum;}
-function goal(){var g=(storeGet("kk-coin-goal")||"1000:").split(":");var reward="";try{reward=decodeURIComponent(g.slice(1).join(":"));}catch(e){}if(/^[0-9]+$/.test(reward))reward="";return {coins:parseInt(g[0],10)||1000,reward:reward};}
+function goal(){var g=(storeGet("kk-coin-goal")||"1000:").split(":");var reward="";try{reward=decodeURIComponent(g.slice(1).join(":"));}catch(e){}if(/^[0-9]+$/.test(reward))reward="";return {coins:Math.min(999999,Math.max(10,parseInt(g[0],10)||1000)),reward:reward};}
 function nickname(){return storeGet("kk-nickname");}
 function grade(){var g=parseInt(storeGet("kk-grade"),10);return (g>=1&&g<=7)?g:7;}
 function deviceId(){var id=storeGet("kk-device-id");if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+Math.random().toString(36).slice(2,12);storeSet("kk-device-id",id);}return id;}
@@ -613,7 +633,7 @@ function toast(msg){if(!toastEl){toastEl=document.createElement("div");toastEl.c
   toastTimer=setTimeout(function(){toastEl.classList.remove("show");},1600);}
 function render(){
   document.querySelectorAll(".kk-coin-bal").forEach(function(el){el.textContent=fmt(bal());});
-  var hn=document.getElementById("headNick");if(hn)hn.textContent=nickname()?nickname()+" 님":"닉네임 정하기";
+  var hn=document.getElementById("headNick");if(hn){hn.textContent=nickname()?nickname()+" 님":"닉네임 정하기";hn.title=nickname()?"닉네임 바꾸기":"닉네임 정하기";hn.setAttribute("aria-label",hn.title);}
   var card=document.getElementById("coinCard");if(!card)return;
   var g=goal(),b=bal(),pct=Math.min(100,Math.round(b/g.coins*100));
   card.querySelector(".coin-bal").textContent="🪙 "+fmt(b)+"개";
@@ -672,18 +692,23 @@ function openSettings(){
   var m=document.createElement("div");m.className="coin-modal";
   m.innerHTML='<div class="coin-box"><h3>🪙 깡코인 부모 설정</h3>'
     +'<p style="margin:0;color:#6b7889;font-weight:600;font-size:14px">목표를 정해두면 아이가 진행바를 보면서 모아요. 다 모으면 약속한 보상을 주세요.</p>'
-    +'<label>목표 코인 (개)<input type="number" id="coinGoalCoins" min="10" step="10" value="'+g.coins+'"></label>'
+    +'<label>목표 코인 (개, 10~999,999)<input type="number" id="coinGoalCoins" min="10" max="999999" step="10" inputmode="numeric" value="'+g.coins+'"></label>'
     +'<label>다 모으면 보상 (예: 아이스크림)<input type="text" id="coinGoalReward" maxlength="30" value="'+esc(g.reward)+'"></label>'
     +'<button type="button" class="coin-save" id="coinSave">저장하기</button>'
     +(bal()>=g.coins?'<button type="button" class="coin-exchange" id="coinExchange">보상 줬어요 · 코인 '+fmt(g.coins)+'개 차감</button>':"")
     +'<button type="button" class="coin-cancel" id="coinCancel">닫기</button></div>';
   document.body.appendChild(m);coinLock();
+  /* kk-coin-goal-limit 2026-12-27: 숫자만, 최대 6자리(999,999) */
+  m.querySelector("#coinGoalCoins").addEventListener("input",function(e){e.target.value=e.target.value.replace(/[^0-9]/g,"").slice(0,6);});
   m.querySelector("#coinCancel").onclick=function(){m.remove();coinUnlock();};
   m.addEventListener("click",function(e){if(e.target===m){m.remove();coinUnlock();}});
   m.querySelector("#coinSave").onclick=function(){
-    var c=Math.max(10,parseInt(m.querySelector("#coinGoalCoins").value,10)||1000);
+    var raw=parseInt(m.querySelector("#coinGoalCoins").value,10);
+    if(!raw){toast("목표 코인은 10~999,999개 사이로 입력해 주세요");m.querySelector("#coinGoalCoins").focus();return;}
+    var c=Math.min(999999,Math.max(10,raw));
     var rw=m.querySelector("#coinGoalReward").value.trim();
-    storeSet("kk-coin-goal",c+":"+encodeURIComponent(rw));render();m.remove();coinUnlock();toast("🪙 목표를 정했어요!");
+    storeSet("kk-coin-goal",c+":"+encodeURIComponent(rw));render();m.remove();coinUnlock();
+    toast(c!==raw?"목표 코인은 10~999,999개까지예요. "+fmt(c)+"개로 정했어요!":"🪙 목표를 정했어요!");
   };
   var ex=m.querySelector("#coinExchange");
   if(ex)ex.onclick=function(){
@@ -695,7 +720,7 @@ function init(){
   var btn=document.getElementById("coinSettings");
   if(btn)btn.addEventListener("click",openSettings);
   var hn=document.getElementById("headNick");
-  if(hn)hn.addEventListener("click",function(){if(!nickname()){var go=document.getElementById("dailyGo");if(go)go.click();}});
+  if(hn)hn.addEventListener("click",function(){if(window.kkAskIdentity)window.kkAskIdentity(function(){render();sync();});else if(!nickname()){var go=document.getElementById("dailyGo");if(go)go.click();}});
   var chip=document.getElementById("coinChip"),detail=document.getElementById("coinDetail");
   if(chip&&detail){
     chip.addEventListener("click",function(){render();detail.hidden=false;coinLock();});
@@ -758,5 +783,33 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </section>
 <footer>kkangdago.com · 깡다고　<a href="/privacy.html">개인정보처리방침</a></footer>
 </main>
+<style>
+/* kk-choice-reset 2026-12-27: 오늘의 도전 이전 선택 강조 잔류 방지 — 마우스/터치 포커스 링 제거, 키보드 포커스 링은 유지 */
+.daily-choices button:focus:not(:focus-visible){outline:none}
+.daily-choices button:focus-visible{outline:4px solid #873db0;outline-offset:3px}
+</style>
+<style>
+/* kk-time-theme 2026-12-27: 시간 기준 테마(07~19시 라이트/그 외 다크) — 기기 설정 무관.
+   밤 팔레트는 기존 남색(#101932/#1b2748)을 유지하고 경계선·보조 요소 대비만 보정 */
+html[data-kk-theme="light"]{color-scheme:light;background:#fffaf1}
+html[data-kk-theme="light"] body{color-scheme:light}
+html[data-kk-theme="dark"]{color-scheme:dark;background:#101932}
+html[data-kk-theme="dark"] body{color-scheme:dark}
+html[data-kk-theme="dark"] header,html[data-kk-theme="dark"] #about{border-color:#2a3a63}
+html[data-kk-theme="dark"] nav a{box-shadow:0 4px 9px rgba(0,0,0,.35)}
+html[data-kk-theme="dark"] nav a.hero{background:linear-gradient(140deg,#17335f,#1f4a8a);color:#fff9e7}
+html[data-kk-theme="dark"] nav a.hero:last-child{background:linear-gradient(140deg,#4a3a12,#6b5518)}
+html[data-kk-theme="dark"] .daily-prog{background:#243258}
+html[data-kk-theme="dark"] .stamp-toggle{color:#92caff}
+html[data-kk-theme="dark"] .stamp-monthwrap{border-top-color:#2a3a63}
+html[data-kk-theme="dark"] .stamp-dow.sat{color:#92caff}
+html[data-kk-theme="dark"] .stamp-dot{background:#243258;color:#7186ad}
+html[data-kk-theme="dark"] .stamp-dot.half{background:linear-gradient(90deg,#ffd244 50%,#243258 50%);color:#8a5a00}
+html[data-kk-theme="dark"] .stamp-dot.full{background:#ffd244;color:#8a5a00}
+html[data-kk-theme="dark"] .stamp-date{background:#243258;color:#8fa3c4}
+html[data-kk-theme="dark"] .stamp-date.half{background:linear-gradient(90deg,#ffd244 50%,#243258 50%);color:#8a5a00}
+html[data-kk-theme="dark"] .stamp-date.today{color:#92caff;box-shadow:0 0 0 2px #92caff inset}
+html[data-kk-theme="dark"] .stamp-dot.today{box-shadow:0 0 0 3px #92caff inset}
+</style>
 </body>
 </html>
