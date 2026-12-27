@@ -679,7 +679,7 @@ function openSettings(){
     +'<button type="button" class="coin-cancel" id="coinCancel">닫기</button></div>';
   document.body.appendChild(m);coinLock();
   m.querySelector("#coinCancel").onclick=function(){m.remove();coinUnlock();};
-  m.addEventListener("click",function(e){if(e.target===m)m.remove();coinUnlock();});
+  m.addEventListener("click",function(e){if(e.target===m){m.remove();coinUnlock();}});
   m.querySelector("#coinSave").onclick=function(){
     var c=Math.max(10,parseInt(m.querySelector("#coinGoalCoins").value,10)||1000);
     var rw=m.querySelector("#coinGoalReward").value.trim();
