@@ -321,6 +321,34 @@ main.wrap>footer{order:7}
 }
 </style>
 
+<style id="kk-hero-4">
+/* 큰 아이콘 4단: PC 4열 */
+nav[aria-label="추천 과목"]{grid-template-columns:repeat(4,1fr);gap:12px}
+.hero{min-height:196px;padding:18px 16px}
+.hero b{font-size:clamp(40px,4.2vw,54px)}
+.hero span:not(.go){font-size:14px;max-width:58%;line-height:1.35;word-break:keep-all}
+.hero .go{font-size:14px;padding:8px 14px;white-space:nowrap}
+.hero img{width:46%;height:64%;top:auto;bottom:0}
+.hero:nth-child(2){background:linear-gradient(140deg,#fff1a8,#ffdb58)}
+.hero:nth-child(3){background:linear-gradient(140deg,#e3d4ff,#c3a6ff)}
+.hero:nth-child(4){background:linear-gradient(140deg,#ffd9d2,#ffb3a3)}
+.hero:last-child{background:linear-gradient(140deg,#ffd9d2,#ffb3a3)}
+.hero:nth-child(3) .go{background:#4b2a85}
+.hero:nth-child(4) .go{background:#8a2b1d}
+/* 남은 작은 과목 5개: PC 5열 한 줄 */
+.more+nav{grid-template-columns:repeat(5,1fr)}
+@media(max-width:760px){
+  /* 모바일 2x2 (기존 2열 유지, 카드 크기 동일) */
+  nav[aria-label="추천 과목"]{grid-template-columns:1fr 1fr;gap:10px}
+  .hero{min-height:148px;padding:14px 12px 12px}
+  .hero b{font-size:34px}
+  .hero span:not(.go){font-size:12px;max-width:64%}
+  .hero .go{font-size:12px;padding:6px 10px}
+  .hero img{width:54%;height:64%;top:auto;bottom:0;right:-2%}
+  /* 작은 과목 5개: 3+2 */
+  .more+nav{grid-template-columns:repeat(3,1fr)}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -396,6 +424,9 @@ main.wrap>footer{order:7}
 .daily-feed{min-height:30px;text-align:center;font-weight:900;font-size:18px;margin-top:14px}
 .daily-next{width:100%;margin-top:8px;background:#1249dc;color:#fff;border:0;border-radius:50px;padding:14px;font:900 19px Jua,'Pretendard Variable',sans-serif;cursor:pointer}
 .daily-close{width:100%;margin-top:8px;background:none;border:0;padding:10px;font-weight:800;color:#6b7889;cursor:pointer;font-size:15px}
+.daily-hint{width:100%;margin-top:10px;background:#fff7e0;border:2px solid #f2c94c;border-radius:50px;padding:10px;font-weight:900;color:#7a5b00;cursor:pointer;font-size:15px}
+.daily-hint:disabled{opacity:.5;cursor:default}
+.daily-choices button.elim{opacity:.35;text-decoration:line-through}/*kk-hint-half*/
 .daily-input{width:100%;padding:13px 14px;border:2px solid #d8dee9;border-radius:14px;font:700 18px 'Pretendard Variable',sans-serif;margin-top:12px}
 .daily-grades{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .daily-grades button{flex:1 1 22%;padding:10px 0;border:2px solid #d8dee9;border-radius:10px;background:#fff;font-weight:800;cursor:pointer;color:#071641}
@@ -452,7 +483,7 @@ main.wrap>footer{order:7}
   <button type="button" class="coin-set" id="coinSettings">부모 설정</button></div>
   <div class="coin-bar"><i style="width:0%"></i></div>
   <div class="coin-goal"></div>
-  <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 고학년일수록 조금씩 더 쌓여요(3~4학년 1.3배, 5~6학년 1.6배). 목표를 채우면 약속한 보상을 받아요.</p>
+  <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 고학년일수록 조금씩 더 쌓여요(3~4학년 1.3배, 5~6학년 1.6배). 코딩·과학·한국사·끝말잇기·시계는 코인 절반이에요. 목표를 채우면 약속한 보상을 받아요.</p>
 </section>
 <button type="button" class="coin-detail-close" id="coinDetailClose">닫기</button>
 </div>
@@ -675,18 +706,20 @@ function kkChoiceReset(host){if(!host)return;host.classList.add("kk-no-hover");v
 function startQuiz(){
   var g=grade()||3;
   var qs=buildQuestions(g);
-  var idx=0,score=0,correct=0,timer=null,deadline=0;
+  var idx=0,score=0,correct=0,timer=null,deadline=0,hintUsed=false;
   var wrap=document.createElement("div");wrap.className="daily-modal";
   wrap.innerHTML='<div class="daily-box" id="dailyQuizBox"></div>';
   document.body.appendChild(wrap);lockScroll();
   var box=wrap.querySelector("#dailyQuizBox");
   function close(){if(timer)clearInterval(timer);wrap.remove();unlockScroll();}
   function showQ(){
+    hintUsed=false;
     var q=qs[idx];
     box.innerHTML='<div class="daily-meta"><span>'+(idx+1)+' / 10 · '+esc(q.label)+'</span><span id="dailyTime">20초</span></div>'+
       '<div class="daily-prog"><i style="width:'+(idx*10)+'%"></i></div>'+
       '<div class="daily-q">'+esc(q.q)+'</div><div class="daily-qsub">오늘의 도전 · '+(g===7?"성인":g+"학년")+' 문제</div>'+
       '<div class="daily-choices">'+q.choices.map(function(c,i){return '<button type="button" data-i="'+i+'">'+esc(c)+'</button>';}).join("")+'</div>'+
+      '<button type="button" class="daily-hint" id="dailyHint">💡 힌트 보기 · 득점 1/2</button>'+
       '<div class="daily-feed" id="dailyFeed"></div>'+
       '<button type="button" class="daily-close" id="dailyQuit">그만하기</button>';
     kkChoiceReset(box);
@@ -701,17 +734,26 @@ function startQuiz(){
     box.querySelectorAll(".daily-choices button").forEach(function(b){
       b.onclick=function(){if(b.blur)b.blur();answer(q.choices[+b.getAttribute("data-i")]);};
     });
+    box.querySelector("#dailyHint").onclick=function(){
+      if(hintUsed)return;hintUsed=true;this.disabled=true;
+      var btns=box.querySelectorAll(".daily-choices button");
+      for(var i=0;i<btns.length;i++){
+        if(q.choices[+btns[i].getAttribute("data-i")]!==q.answer){btns[i].disabled=true;btns[i].classList.add("elim");break;}
+      }
+      document.getElementById("dailyFeed").textContent="힌트: 보기 하나를 지웠어요. 이 문제는 득점 1/2이에요.";
+    };
   }
   function answer(picked){
     if(timer)clearInterval(timer);
+    var hb=document.getElementById("dailyHint");if(hb)hb.disabled=true;
     var q=qs[idx];var ok=picked===q.answer;
-    var gained=0;if(ok){correct++;var ratio=Math.max(0,Math.min(1,(deadline-Date.now())/20000));gained=100+Math.round(900*ratio*ratio);score+=gained;}/*kk-bigscore*/
+    var gained=0;if(ok){correct++;var ratio=Math.max(0,Math.min(1,(deadline-Date.now())/20000));gained=100+Math.round(900*ratio*ratio);if(hintUsed)gained=Math.round(gained/2);score+=gained;}/*kk-bigscore*/
     box.querySelectorAll(".daily-choices button").forEach(function(b){
       var c=q.choices[+b.getAttribute("data-i")];b.disabled=true;
       if(c===q.answer)b.classList.add("ok");else if(c===picked)b.classList.add("no");
     });
     var feed=document.getElementById("dailyFeed");
-    feed.innerHTML=ok?("정답! 🎉 +"+gained+"점 · 지금 "+score+"점"):(picked===null?"시간 초과! 정답은 "+esc(q.answer):"L을 가져가~~ 줴줴이야~ 정답은 "+esc(q.answer));
+    feed.innerHTML=ok?("정답! 🎉 +"+gained+"점"+(hintUsed?" (힌트 득점 1/2)":"")+" · 지금 "+score+"점"):(picked===null?"시간 초과! 정답은 "+esc(q.answer):"L을 가져가~~ 줴줴이야~ 정답은 "+esc(q.answer));
     var quit=document.getElementById("dailyQuit");
     var next=document.createElement("button");next.type="button";next.className="daily-next";
     next.textContent=idx===9?"결과 보기":"다음 문제 →";
@@ -849,9 +891,10 @@ function sync(){
 function coinGrade(){var g=parseInt(storeGet("kk-grade"),10);return (g>=1&&g<=7)?g:0;}
 function coinMult(){var g=coinGrade();return g>=5?1.6:(g>=3?1.3:1);}
 function coinCap(){var g=coinGrade();return g>=5?320:(g>=3?260:DAY_CAP);}
+function coinSubjectMult(){return /^(coding|science|history|typing|clock)\./.test(location.hostname)?0.5:1;}/*kk-coin-subject-half*/
 function earn(n){
   n=Math.floor(n);if(n<=0)return 0;
-  var raw=n*coinMult()+(parseFloat(storeGet("kk-coin-frac"))||0);
+  var raw=n*coinMult()*coinSubjectMult()+(parseFloat(storeGet("kk-coin-frac"))||0);
   var whole=Math.floor(raw);
   storeSet("kk-coin-frac",String(raw-whole));
   if(whole<=0)return 0;
@@ -941,15 +984,25 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <span>단어 맞히기와 빈칸 채우기</span>
 <span class="go">도전하기 →</span>
 </a>
+<a class="hero" href="https://kor.kkangdago.com/">
+<img src="assets/home/subject-2.webp" alt="">
+<b>국어</b>
+<span>맞춤법·속담·사자성어 도전!</span>
+<span class="go">도전하기 →</span>
+</a>
+<a class="hero" href="https://hanja.kkangdago.com/">
+<img src="assets/home/subject-3.webp" alt="">
+<b>한자</b>
+<span>8급부터 4급까지 훈음 도전!</span>
+<span class="go">도전하기 →</span>
+</a>
 </nav>
 <h2 class="more">다른 과목도 도전해요</h2>
 <nav aria-label="다른 과목">
-<a href="https://kor.kkangdago.com/" title="맞춤법, 속담·사자성어, 어휘력까지. 초등학교 학기별 국어 교과에 맞춘 무료 퀴즈 게임으로 우리말 실력을 키워요."><img src="assets/home/subject-2.webp" alt="">국어</a>
-<a href="https://hanja.kkangdago.com/" title="8급부터 5급까지 급수별 한자 퀴즈. 훈음 맞히기로 한자 자격증 준비와 어휘력을 함께 잡아요."><img src="assets/home/subject-3.webp" alt="">한자</a>
 <a href="https://coding.kkangdago.com/" title="순서 맞히기, 반복과 조건 개념까지. 블록 코딩 기초를 퀴즈로 배우는 초등 코딩 입문 게임이에요."><img src="assets/home/subject-4.webp" alt="">코딩</a>
 <a href="https://science.kkangdago.com/" title="동물·식물부터 전기와 우주까지, 초등학교 학기별 과학 단원에 맞춘 무료 퀴즈 게임이에요."><img src="assets/home/subject-5.webp" alt="">과학</a>
 <a href="https://history.kkangdago.com/" title="역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요."><img src="assets/home/subject-6.webp" alt="">한국사</a>
-<a href="https://typing.kkangdago.com/" title="컴퓨터와 번갈아 단어를 잇는 끝말잇기 대결. 학년별 제한시간과 힌트로 어휘력을 키워요."><img src="assets/home/subject-7.webp" alt="">끝말잇기</a>
+<a href="https://typing.kkangdago.com/" title="컴퓨터와 번갈아 단어를 잇는 끝말잇기 대결. 힌트(득점 1/2)로 어휘력을 키워요."><img src="assets/home/subject-7.webp" alt="">끝말잇기</a>
 <a href="https://clock.kkangdago.com/" title="아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요."><img src="assets/home/subject-8.webp" alt="">시계</a>
 </nav>
 <section id="about">
@@ -964,7 +1017,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <p><a href="https://coding.kkangdago.com/">코딩</a> 순서 맞히기, 반복과 조건 개념까지. 블록 코딩 기초를 퀴즈로 배우는 초등 코딩 입문 게임이에요.</p>
 <p><a href="https://science.kkangdago.com/">과학</a> 동물·식물부터 전기와 우주까지, 초등학교 학기별 과학 단원에 맞춘 무료 퀴즈 게임이에요.</p>
 <p><a href="https://history.kkangdago.com/">한국사</a> 역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요.</p>
-<p><a href="https://typing.kkangdago.com/">끝말잇기</a> 컴퓨터와 번갈아 단어를 잇는 대결 게임이에요. 학년별 제한시간과 힌트, 두음법칙 인정으로 어휘력을 키워요.</p>
+<p><a href="https://typing.kkangdago.com/">끝말잇기</a> 컴퓨터와 번갈아 단어를 잇는 대결 게임이에요. 힌트(득점 1/2), 두음법칙 인정으로 어휘력을 키워요.</p>
 <p><a href="https://clock.kkangdago.com/">시계</a> 아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요.</p>
 </details>
 </section>
