@@ -335,8 +335,8 @@ nav[aria-label="추천 과목"]{grid-template-columns:repeat(4,1fr);gap:12px}
 .hero:last-child{background:linear-gradient(140deg,#ffd9d2,#ffb3a3)}
 .hero:nth-child(3) .go{background:#4b2a85}
 .hero:nth-child(4) .go{background:#8a2b1d}
-/* 남은 작은 과목 5개: PC 5열 한 줄 */
-.more+nav{grid-template-columns:repeat(5,1fr)}
+/* 남은 작은 과목 6개: PC 6열 한 줄 */
+.more+nav{grid-template-columns:repeat(6,1fr)}
 @media(max-width:760px){
   /* 모바일 2x2 (기존 2열 유지, 카드 크기 동일) */
   nav[aria-label="추천 과목"]{grid-template-columns:1fr 1fr;gap:10px}
@@ -345,7 +345,7 @@ nav[aria-label="추천 과목"]{grid-template-columns:repeat(4,1fr);gap:12px}
   .hero span:not(.go){font-size:12px;max-width:64%}
   .hero .go{font-size:12px;padding:6px 10px}
   .hero img{width:54%;height:64%;top:auto;bottom:0;right:-2%}
-  /* 작은 과목 5개: 3+2 */
+  /* 작은 과목 6개: 3+3 */
   .more+nav{grid-template-columns:repeat(3,1fr)}
 }
 </style>
@@ -1004,6 +1004,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <a href="https://history.kkangdago.com/" title="역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요."><img src="assets/home/subject-6.webp" alt="">한국사</a>
 <a href="https://typing.kkangdago.com/" title="컴퓨터와 번갈아 단어를 잇는 끝말잇기 대결. 힌트(득점 1/2)로 어휘력을 키워요."><img src="assets/home/subject-7.webp" alt="">끝말잇기</a>
 <a href="https://clock.kkangdago.com/" title="아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요."><img src="assets/home/subject-8.webp" alt="">시계</a>
+<a href="https://draw.kkangdago.com/" title="도안 색칠과 그림그리기 놀이. 동물·탈것·음식 도안을 골라 색칠하고 저장해요."><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='78' fill='%23fff3d6'/%3E%3Ccircle cx='70' cy='72' r='17' fill='%23ff5a5a'/%3E%3Ccircle cx='112' cy='58' r='17' fill='%23ffb020'/%3E%3Ccircle cx='140' cy='92' r='17' fill='%2338b26a'/%3E%3Ccircle cx='118' cy='132' r='17' fill='%233a7bd5'/%3E%3Ccircle cx='72' cy='128' r='17' fill='%23a05cd6'/%3E%3Cpath d='M138 150 L176 112 l14 14 L152 164 l-20 6z' fill='%23ff8fab'/%3E%3C/svg%3E" alt="">그림그리기</a>
 </nav>
 <section id="about">
 <h2>깡다고 소개</h2>
@@ -1019,6 +1020,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <p><a href="https://history.kkangdago.com/">한국사</a> 역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요.</p>
 <p><a href="https://typing.kkangdago.com/">끝말잇기</a> 컴퓨터와 번갈아 단어를 잇는 대결 게임이에요. 힌트(득점 1/2), 두음법칙 인정으로 어휘력을 키워요.</p>
 <p><a href="https://clock.kkangdago.com/">시계</a> 아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요.</p>
+<p><a href="https://draw.kkangdago.com/">그림그리기</a> 도안 색칠과 그림그리기 놀이. 동물·탈것·음식 도안을 골라 색칠하고 그림으로 저장해요.</p>
 </details>
 </section>
 <!-- seo-geo-p1:faq:start -->
