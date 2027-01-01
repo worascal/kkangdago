@@ -483,7 +483,7 @@ nav[aria-label="추천 과목"]{grid-template-columns:repeat(4,1fr);gap:12px}
   <button type="button" class="coin-set" id="coinSettings">부모 설정</button></div>
   <div class="coin-bar"><i style="width:0%"></i></div>
   <div class="coin-goal"></div>
-  <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 고학년일수록 조금씩 더 쌓여요(3~4학년 1.3배, 5~6학년 1.6배). 정답 10개, 3연속마다 +20개, 10연속 완주 +100개, 출석 기본 100개에 연속 출석 하루마다 +50개(최대 +500개)예요. 코딩·과학·한국사·끝말잇기·시계는 코인 절반이에요. 목표를 채우면 약속한 보상을 받아요.</p>
+  <p class="coin-note">문제를 맞힐 때마다 코인이 쌓여요. 고학년일수록 조금씩 더 쌓여요(3~4학년 1.3배, 5~6학년 1.6배, 하루 최대 800/1,100/1,500개, 한도를 넘으면 1/50씩 쌓여요). 정답 10개, 3연속마다 +20개, 10연속 완주 +100개, 출석 기본 100개에 연속 출석 하루마다 +50개(최대 +500개)예요. 코딩·과학·한국사·끝말잇기·시계는 코인 절반이에요. 목표를 채우면 약속한 보상을 받아요.</p>
 </section>
 <button type="button" class="coin-detail-close" id="coinDetailClose">닫기</button>
 </div>
@@ -897,17 +897,23 @@ function coinMult(){var g=coinGrade();return g>=5?1.6:(g>=3?1.3:1);}
 function coinCap(){var g=coinGrade();return g>=5?1500:(g>=3?1100:DAY_CAP);}
 function coinSubjectMult(){return /^(coding|science|history|typing|clock)\./.test(location.hostname)?0.5:1;}/*kk-coin-subject-half*/
 function earn(n){
-  n=Math.floor(n)*10;if(n<=0)return 0;/*kk-coin-rescale*/
-  var raw=n*coinMult()*coinSubjectMult()+(parseFloat(storeGet("kk-coin-frac"))||0);
-  var whole=Math.floor(raw);
-  storeSet("kk-coin-frac",String(raw-whole));
-  if(whole<=0)return 0;
-  var room=coinCap()-todayEarned();if(room<=0)return 0;
-  n=Math.min(whole,room);
-  var h=hist();h[TODAY]=(h[TODAY]||0)+n;saveHist(h);
-  storeSet("kk-coin-bal",String(bal()+n));
-  render();sync();toast("🪙 +"+n+" 깡코인!");
-  return n;
+  n=Math.floor(n)*10;if(n<=0)return 0;/*kk-coin-overflow-50 2027-01-01: 한도 초과분 1/50 적립, 소수점 누적*/
+  var raw=n*coinMult()*coinSubjectMult();
+  var room=coinCap()-todayEarned();
+  var give=0;
+  if(room>0){
+    var total=(parseFloat(storeGet("kk-coin-frac"))||0)+raw;
+    if(total<=room){give=Math.floor(total+1e-9);storeSet("kk-coin-frac",String(Math.round((total-give)*10000)/10000));}
+    else{give=room;storeSet("kk-coin-frac","0");var ov=(parseFloat(storeGet("kk-coin-ofrac"))||0)+(total-room)/50;var og=Math.floor(ov+1e-9);give+=og;storeSet("kk-coin-ofrac",String(Math.round((ov-og)*10000)/10000));}
+  }else{
+    var ov2=(parseFloat(storeGet("kk-coin-ofrac"))||0)+raw/50;
+    give=Math.floor(ov2+1e-9);storeSet("kk-coin-ofrac",String(Math.round((ov2-give)*10000)/10000));
+  }
+  if(give<=0)return 0;
+  var hh=hist();hh[TODAY]=(hh[TODAY]||0)+give;saveHist(hh);
+  storeSet("kk-coin-bal",String(bal()+give));
+  render();sync();toast("🪙 +"+give+" 깡코인!");
+  return give;
 }
 window.kkCoinEarn=earn;
 window.kkCoinBal=bal;
