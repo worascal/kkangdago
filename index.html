@@ -710,20 +710,18 @@ function kkChoiceReset(host){if(!host)return;host.classList.add("kk-no-hover");v
 function startQuiz(){
   var g=grade()||3;
   var qs=buildQuestions(g);
-  var idx=0,score=0,correct=0,timer=null,deadline=0,hintUsed=false;
+  var idx=0,score=0,correct=0,timer=null,deadline=0;
   var wrap=document.createElement("div");wrap.className="daily-modal";
   wrap.innerHTML='<div class="daily-box" id="dailyQuizBox"></div>';
   document.body.appendChild(wrap);lockScroll();
   var box=wrap.querySelector("#dailyQuizBox");
   function close(){if(timer)clearInterval(timer);wrap.remove();unlockScroll();}
   function showQ(){
-    hintUsed=false;
     var q=qs[idx];
     box.innerHTML='<div class="daily-meta"><span>'+(idx+1)+' / 10 · '+esc(q.label)+'</span><span id="dailyTime">20초</span></div>'+
       '<div class="daily-prog"><i style="width:'+(idx*10)+'%"></i></div>'+
       '<div class="daily-q">'+esc(q.q)+'</div><div class="daily-qsub">오늘의 도전 · '+(g===7?"성인":g+"학년")+' 문제</div>'+
       '<div class="daily-choices">'+q.choices.map(function(c,i){return '<button type="button" data-i="'+i+'">'+esc(c)+'</button>';}).join("")+'</div>'+
-      '<button type="button" class="daily-hint" id="dailyHint">💡 힌트 보기 · 득점 1/2</button>'+
       '<div class="daily-feed" id="dailyFeed"></div>'+
       '<button type="button" class="daily-close" id="dailyQuit">그만하기</button>';
     kkChoiceReset(box);
@@ -738,26 +736,17 @@ function startQuiz(){
     box.querySelectorAll(".daily-choices button").forEach(function(b){
       b.onclick=function(){if(b.blur)b.blur();answer(q.choices[+b.getAttribute("data-i")]);};
     });
-    box.querySelector("#dailyHint").onclick=function(){
-      if(hintUsed)return;hintUsed=true;this.disabled=true;
-      var btns=box.querySelectorAll(".daily-choices button");
-      for(var i=0;i<btns.length;i++){
-        if(q.choices[+btns[i].getAttribute("data-i")]!==q.answer){btns[i].disabled=true;btns[i].classList.add("elim");break;}
-      }
-      document.getElementById("dailyFeed").textContent="힌트: 보기 하나를 지웠어요. 이 문제는 득점 1/2이에요.";
-    };
   }
   function answer(picked){
     if(timer)clearInterval(timer);
-    var hb=document.getElementById("dailyHint");if(hb)hb.disabled=true;
     var q=qs[idx];var ok=picked===q.answer;
-    var gained=0;if(ok){correct++;var ratio=Math.max(0,Math.min(1,(deadline-Date.now())/20000));gained=100+Math.round(900*ratio*ratio);if(hintUsed)gained=Math.round(gained/2);score+=gained;}/*kk-bigscore*/
+    var gained=0;if(ok){correct++;var ratio=Math.max(0,Math.min(1,(deadline-Date.now())/20000));gained=100+Math.round(900*ratio*ratio);score+=gained;}/*kk-bigscore*/
     box.querySelectorAll(".daily-choices button").forEach(function(b){
       var c=q.choices[+b.getAttribute("data-i")];b.disabled=true;
       if(c===q.answer)b.classList.add("ok");else if(c===picked)b.classList.add("no");
     });
     var feed=document.getElementById("dailyFeed");
-    feed.innerHTML=ok?("정답! 🎉 +"+gained+"점"+(hintUsed?" (힌트 득점 1/2)":"")+" · 지금 "+score+"점"):(picked===null?"시간 초과! 정답은 "+esc(q.answer):"L을 가져가~~ 줴줴이야~ 정답은 "+esc(q.answer));
+    feed.innerHTML=ok?("정답! 🎉 +"+gained+"점"+" · 지금 "+score+"점"):(picked===null?"시간 초과! 정답은 "+esc(q.answer):"L을 가져가~~ 줴줴이야~ 정답은 "+esc(q.answer));
     var quit=document.getElementById("dailyQuit");
     var next=document.createElement("button");next.type="button";next.className="daily-next";
     next.textContent=idx===9?"결과 보기":"다음 문제 →";
@@ -1012,7 +1001,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <a href="https://coding.kkangdago.com/" title="순서 맞히기, 반복과 조건 개념까지. 블록 코딩 기초를 퀴즈로 배우는 초등 코딩 입문 게임이에요."><img src="assets/home/subject-4.webp" alt="">코딩</a>
 <a href="https://science.kkangdago.com/" title="동물·식물부터 전기와 우주까지, 초등학교 학기별 과학 단원에 맞춘 무료 퀴즈 게임이에요."><img src="assets/home/subject-5.webp" alt="">과학</a>
 <a href="https://history.kkangdago.com/" title="역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요."><img src="assets/home/subject-6.webp" alt="">한국사</a>
-<a href="https://typing.kkangdago.com/" title="컴퓨터와 번갈아 단어를 잇는 끝말잇기 대결. 힌트(득점 1/2)로 어휘력을 키워요."><img src="assets/home/subject-7.webp" alt="">끝말잇기</a>
+<a href="https://typing.kkangdago.com/" title="컴퓨터와 번갈아 단어를 잇는 끝말잇기 대결. 두음법칙 인정으로 어휘력을 키워요."><img src="assets/home/subject-7.webp" alt="">끝말잇기</a>
 <a href="https://clock.kkangdago.com/" title="아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요."><img src="assets/home/subject-8.webp" alt="">시계</a>
 <a href="https://draw.kkangdago.com/" title="도안 색칠과 그림그리기 놀이. 동물·탈것·음식 도안을 골라 색칠하고 저장해요."><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='78' fill='%23fff3d6'/%3E%3Ccircle cx='70' cy='72' r='17' fill='%23ff5a5a'/%3E%3Ccircle cx='112' cy='58' r='17' fill='%23ffb020'/%3E%3Ccircle cx='140' cy='92' r='17' fill='%2338b26a'/%3E%3Ccircle cx='118' cy='132' r='17' fill='%233a7bd5'/%3E%3Ccircle cx='72' cy='128' r='17' fill='%23a05cd6'/%3E%3Cpath d='M138 150 L176 112 l14 14 L152 164 l-20 6z' fill='%23ff8fab'/%3E%3C/svg%3E" alt="">그림그리기</a>
 </nav>
@@ -1028,7 +1017,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <p><a href="https://coding.kkangdago.com/">코딩</a> 순서 맞히기, 반복과 조건 개념까지. 블록 코딩 기초를 퀴즈로 배우는 초등 코딩 입문 게임이에요.</p>
 <p><a href="https://science.kkangdago.com/">과학</a> 동물·식물부터 전기와 우주까지, 초등학교 학기별 과학 단원에 맞춘 무료 퀴즈 게임이에요.</p>
 <p><a href="https://history.kkangdago.com/">한국사</a> 역사 인물, 시대 순서, 문화재 퀴즈로 한국사를 재미있게 복습해요. 고학년 심화 문제도 있어요.</p>
-<p><a href="https://typing.kkangdago.com/">끝말잇기</a> 컴퓨터와 번갈아 단어를 잇는 대결 게임이에요. 힌트(득점 1/2), 두음법칙 인정으로 어휘력을 키워요.</p>
+<p><a href="https://typing.kkangdago.com/">끝말잇기</a> 컴퓨터와 번갈아 단어를 잇는 대결 게임이에요. 두음법칙 인정으로 어휘력을 키워요.</p>
 <p><a href="https://clock.kkangdago.com/">시계</a> 아날로그 시계 읽기와 달력·요일 문제. 저학년이 시간 개념을 익히는 무료 연습 게임이에요.</p>
 <p><a href="https://draw.kkangdago.com/">그림그리기</a> 도안 색칠과 그림그리기 놀이. 동물·탈것·음식 도안을 골라 색칠하고 그림으로 저장해요.</p>
 </details>
@@ -1110,5 +1099,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }).observe(document.body,{childList:true});
 })();
 </script>
+<!--kk-hint-remove 2027-01-02: 힌트 제거-->
 </body>
 </html>
